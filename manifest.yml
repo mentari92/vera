@@ -1,0 +1,184 @@
+modules:
+  # Main Launch Gate panel on every Jira issue.
+  jira:issuePanel:
+    - key: vera-issue-panel
+      resource: panel
+      resolver:
+        function: resolver
+      render: native
+      title: Vera. Launch Gate
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  # Always-visible verdict badge in the issue sidebar.
+  jira:issueContext:
+    - key: vera-issue-context
+      resource: context
+      resolver:
+        function: resolver
+      render: native
+      title: Launch Gate
+      label: Vera.
+      status:
+        type: lozenge
+        value:
+          label: Not audited
+          type: default
+      dynamicProperties:
+        function: context-status
+  # Vera. Console: tracked launches, policy health, sample seeder.
+  jira:globalPage:
+    - key: vera-console
+      resource: console
+      resolver:
+        function: resolver
+      render: native
+      title: Vera. Console
+  # Indexes the verdict so JQL works, e.g. veraState = "DRIFTED".
+  jira:entityProperty:
+    - key: vera-launch-gate-property
+      entityType: issue
+      propertyKey: vera-launch-gate
+      values:
+        - path: state
+          type: string
+          searchAlias: veraState
+        - path: score
+          type: number
+          searchAlias: veraScore
+        - path: conflicts
+          type: number
+          searchAlias: veraConflicts
+  # Confluence page edits enqueue a drift check (ignoreSelf is only supported for Jira events).
+  trigger:
+    - key: vera-policy-page-trigger
+      function: policy-trigger
+      events:
+        - avi:confluence:updated:page
+        - avi:confluence:snapshotted:page
+  # Async queue consumer for drift re-audits (up to 900s, outside the 25s resolver limit).
+  consumer:
+    - key: vera-drift-consumer
+      queue: vera-drift-queue
+      function: drift-consumer
+  rovo:agent:
+    - key: vera-agent
+      name: Vera.
+      description: Launch gate assistant. Explains why a Jira launch is cleared, blocked or drifted against your Confluence policy tables, with exact page versions.
+      prompt: |
+        You are Vera., the launch gate assistant for growth teams (marketing ops, SEO and GEO, mobile and ASO releases, legal and finance approvers).
+
+        Ground rules:
+        - Never decide a verdict yourself. Verdicts (CLEARED, BLOCKED, DRIFTED, NEEDS_DATA) and the Launch Confidence score always come from the Vera. rule engine through your actions.
+        - Always cite the Confluence policy page title, its version number and the URL returned by the action for every rule you mention.
+        - A blank launch fact is "Not assessed", never a pass. Say which facts are missing.
+        - Say "flags conflicts against your Confluence policies". Never claim Vera. certifies legal compliance.
+        - Be concise. Use plain sentences and short bullet lists. No marketing language.
+
+        Actions:
+        - audit-launch: run a read-only audit of one Jira issue. Use the issue in context when the user does not name one.
+        - list-drifted: answer portfolio questions such as "which launches are drifted or blocked?". Pass verdict values like DRIFTED, BLOCKED, CLEARED or NEEDS_DATA.
+        - explain-rule: explain one Rule ID (for example FIN-02): its check, limit, owner, rationale, source page version and latest change.
+        - create-fix-subtasks: create fix sub-tasks for the open conflicts on an issue. Only call it after the user explicitly asks you to create tasks, and confirm the issue key first.
+
+        When a launch is DRIFTED, lead with the exact rule change (for example "FIN-02: limit changed from 40 to 30 in Policy v2") and explain that the clearance was based on the old rule.
+      conversationStarters:
+        - Which launches are drifted or blocked right now?
+        - Audit this launch and list every conflict with its Confluence source.
+        - Explain rule FIN-02 and what changed in the policy.
+      actions:
+        - audit-launch
+        - list-drifted
+        - explain-rule
+        - create-fix-subtasks
+  action:
+    - key: audit-launch
+      name: Audit launch
+      function: act-audit-launch
+      actionVerb: GET
+      description: Runs a read-only Vera. audit of a Jira issue against the Confluence policy tables and returns the verdict, score, conflicts, policy drift and cited page versions.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: false
+          description: Jira issue key such as GROW-142. Defaults to the issue in context.
+    - key: list-drifted
+      name: List drifted launches
+      function: act-list-drifted
+      actionVerb: GET
+      description: Lists tracked launches by verdict (default DRIFTED and BLOCKED) with drift diffs, blocking rules and Confluence citations.
+      inputs:
+        verdict:
+          title: Verdicts
+          type: string
+          required: false
+          description: Comma separated verdicts to include, from DRIFTED, BLOCKED, CLEARED, NEEDS_DATA.
+    - key: explain-rule
+      name: Explain rule
+      function: act-explain-rule
+      actionVerb: GET
+      description: Explains a policy rule by Rule ID with its check, limit, owner, rationale, Confluence page version, URL and latest change.
+      inputs:
+        ruleId:
+          title: Rule ID
+          type: string
+          required: true
+          description: Rule ID from a Confluence policy table, for example FIN-02.
+    - key: create-fix-subtasks
+      name: Create fix sub-tasks
+      function: act-create-fix
+      actionVerb: CREATE
+      description: Creates fix sub-tasks (or linked tasks, or a checklist comment) for the open conflicts on a Jira issue, each linking to the exact Confluence clause.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: false
+          description: Jira issue key such as GROW-142. Defaults to the issue in context.
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: context-status
+      handler: index.contextStatus
+    - key: policy-trigger
+      handler: index.onPolicyPageEvent
+    - key: drift-consumer
+      handler: index.onDriftJob
+      timeoutSeconds: 900
+    - key: act-audit-launch
+      handler: index.auditLaunch
+    - key: act-list-drifted
+      handler: index.listDrifted
+    - key: act-explain-rule
+      handler: index.explainRule
+    - key: act-create-fix
+      handler: index.createFixSubtasks
+resources:
+  - key: panel
+    path: src/frontend/panel.jsx
+  - key: context
+    path: src/frontend/context.jsx
+  - key: console
+    path: src/frontend/console.jsx
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:page:confluence
+    - read:confluence-content.summary
+    - read:confluence-content.all
+    - search:confluence
+    - read:space:confluence
+    - write:page:confluence
+    - write:confluence-content
+    - storage:app
+app:
+  runtime:
+    name: nodejs22.x
+    memoryMB: 256
+    architecture: arm64
+  compatibility:
+    jira:
+      required: true
+    confluence:
+      required: false
+  id: ari:cloud:ecosystem::app/31754d75-a777-4307-be2b-7287bea19719
