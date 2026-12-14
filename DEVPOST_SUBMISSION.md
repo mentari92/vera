@@ -6,7 +6,9 @@
 - **Bonus track:** Best Agents (Rovo agent `Vera.` with 4 Forge actions)
 - **Built by:** Mentari Rahman, Mentarich LLC
 - **Source code:** https://github.com/mentari92/vera (MIT)
-- **Forge installation link:** pending. Generate it in the Developer Console (Distribution, Edit, set status to Sharing): https://developer.atlassian.com/console/myapps/31754d75-a777-4307-be2b-7287bea19719/manage/distribution
+- **Forge installation link:** [INSTALLATION_LINK]
+- **Demo video:** [YOUTUBE_DEMO_URL]
+- **Version:** production 2.2.0
 
 ## Inspiration
 
@@ -34,6 +36,8 @@ The issue sidebar shows the verdict as a lozenge without opening anything. The V
 Three editable policy packs come with the app: Web, SEO & GEO Launch; Mobile App & ASO Release; and Ads, Marketing, Legal & Finance Gate. On an empty site, one click creates them as real Confluence pages and fills the issue with demo facts.
 
 The Rovo agent `Vera.` answers questions such as "Which launches are drifted or blocked?" and "Explain FIN-02". It never decides a verdict. It calls the same engine through four actions (`audit-launch`, `list-drifted`, `explain-rule`, `create-fix-subtasks`) and cites the page title, version and URL that the engine returns. The Jira UI does the whole job without Rovo, so teams on any Jira plan can use it.
+
+The demo video shows the Jira workflow only, because the demo site does not have Rovo enabled. The agent and its four actions deploy cleanly and run end to end in the integration tests against an in-memory Atlassian fake.
 
 Vera. flags conflicts against your Confluence policies. It does not certify legal compliance.
 

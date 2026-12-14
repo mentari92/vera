@@ -9,7 +9,9 @@ Vera. flags conflicts against your Confluence policies. It does not certify lega
 | | |
 | --- | --- |
 | Source code | https://github.com/mentari92/vera |
-| Forge installation link | Pending. Generated from the Developer Console once distribution is set to Sharing: https://developer.atlassian.com/console/myapps/31754d75-a777-4307-be2b-7287bea19719/manage/distribution |
+| Forge installation link | [INSTALLATION_LINK] |
+| Demo video | [YOUTUBE_DEMO_URL] |
+| Production version | 2.2.0 (Forge production environment, eligible for Runs on Atlassian) |
 | Live demo site | https://vera-launch.atlassian.net (project `GROW`, issue `GROW-1`) |
 
 ## What it does

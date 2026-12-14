@@ -8,7 +8,7 @@ For recording with your own voice. Spoken lines are plain paragraphs. Screen act
 - Current live state: `GROW-1` is **Cleared**, Launch Confidence **100/100**, tags **Ads policy v5 · Mobile policy v2 · Web policy v2**. FIN-02 in the Ads page has Limit **40**.
 - After your edit, the Ads page becomes **v6** and the panel will say `FIN-02: limit changed from 40 to 30 in Policy v6`, score **91/100**, finding `Ticket: 35 vs Policy limit: max 30.`
 - Open three browser tabs first: Jira `GROW-1`, the Confluence page "Vera. Policy: Ads, Marketing, Legal & Finance Gate" (already in edit mode is fine), and Jira filters (Filters, then Search work items, switched to JQL).
-- Optional, for a clean screen: GROW-1 still shows two leftovers from the overnight test run, the sub-task GROW-3 and an old "Vera. Audit Receipt" comment that says DRIFTED and Policy v2. Delete both before recording so the new sub-task and the new receipt are the only ones on screen.
+- GROW-1 is clean: no sub-tasks and no comments. The overnight test sub-task GROW-3 and the old DRIFTED receipt were deleted, so the sub-task and receipt you create on camera are the only ones on screen.
 - After recording, reset with Vera. Console, "Reset sample values", then "Re-audit" on GROW-1 so the site is Cleared again for judges.
 
 ## Script

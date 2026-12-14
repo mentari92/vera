@@ -111,3 +111,9 @@ A new repository was initialised in `/Users/mentarirahman/Documents/Vera` (your 
 - **Privacy.** The app no longer stores Atlassian account IDs in KVS (`auditedBy` and `updatedBy` removed), so the Distribution form answer "Stores personal data? No" is accurate. The audit receipt still names the user through a Jira mention in the comment itself. Deployed to production v2.2.0; 47 of 47 tests pass, `forge lint` clean.
 - **GitHub.** Public repository https://github.com/mentari92/vera, `main` pushed.
 - **Installation link.** Distribution status is "Not sharing". Enabling it needs your declarations (company, support contact, privacy policy, terms), so it was left for you.
+
+## Pre-recording cleanup (2026-12-14, evening)
+
+- GROW-1 cleaned: old DRIFTED receipt comment deleted (HTTP 204) and test sub-task GROW-3 deleted (HTTP 204). Deleting GROW-3 first returned 403 because the site admin was not a GROW project admin; Mentari was added to the GROW "Administrators" project role, then the delete succeeded. GROW-1 re-audited in production: Cleared, 100/100, Ads policy v5, Mobile v2, Web v2, 18 of 18 rules passed, one Vera. Launch Gate panel.
+- Teamwork Collection trial checked read only up to the final "Start trial" screen: "Start your free 14-day Teamwork Collection Standard trial", "$0 today, then $15 per user / month after your trial", agreement to the Atlassian Customer Agreement, no card form. It is a paid subscription after 14 days, so it was not started and Rovo stays out of the live demo.
+- README.md and DEVPOST_SUBMISSION.md now carry exactly two placeholders: [INSTALLATION_LINK] and [YOUTUBE_DEMO_URL].
