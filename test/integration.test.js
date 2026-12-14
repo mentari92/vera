@@ -21,7 +21,7 @@ const adsPageId = () => [...world.pages.values()].find((p) => p.title.includes('
 const property = (key) => world.properties.get(`${key}:vera-launch-gate`);
 
 test('Load Sample Workspace creates 3 labeled pages and clears the demo launch at 100', async () => {
-  const result = await vera.loadSampleWorkspace({ issueKey: 'GROW-1', accountId: 'acc-1' });
+  const result = await vera.loadSampleWorkspace({ issueKey: 'GROW-1' });
   assert.equal(result.pages.length, 3);
   assert.deepEqual(result.pages.map((p) => p.action), ['created', 'created', 'created']);
   assert.ok([...world.pages.values()].every((p) => p.labels.has('vera-policy')));
@@ -61,7 +61,7 @@ test('Confluence edit -> trigger -> queue -> consumer flips CLEARED to DRIFTED w
   // Re-audit keeps DRIFTED while the changed rule fails; fixing the fact clears and re-pins.
   assert.equal((await vera.runAudit('GROW-1')).verdict, 'DRIFTED');
   const facts = world.kv.get('launch:facts:GROW-1');
-  const fixed = await vera.saveFactsAndAudit('GROW-1', { ...facts.values, discount_pct: '25' }, null, 'acc-1');
+  const fixed = await vera.saveFactsAndAudit('GROW-1', { ...facts.values, discount_pct: '25' }, null);
   assert.equal(fixed.verdict, 'CLEARED');
   assert.equal(fixed.pinnedRules['FIN-02'].limit, '30');
   assert.equal(fixed.pinnedRules['FIN-02'].pageVersion, 2);
@@ -116,7 +116,7 @@ test('no policies yet: audit explains how to get started', async () => {
 async function blockedLaunch() {
   await vera.loadSampleWorkspace({ issueKey: 'GROW-1' });
   const facts = world.kv.get('launch:facts:GROW-1');
-  return vera.saveFactsAndAudit('GROW-1', { ...facts.values, discount_pct: '45', ad_copy: 'Guaranteed results. Terms apply.' }, null, 'acc-1');
+  return vera.saveFactsAndAudit('GROW-1', { ...facts.values, discount_pct: '45', ad_copy: 'Guaranteed results. Terms apply.' }, null);
 }
 
 test('Create Fix Sub-tasks uses createmeta and never duplicates tickets', async () => {
@@ -158,6 +158,9 @@ test('Post Audit Receipt writes an ADF comment with page versions and SHA-256 ha
   assert.ok(text.includes(clearance.findings[0].rowHash));
   assert.ok(text.includes('pageVersion=1'));
   assert.ok(world.kv.get('launch:clearance:GROW-1').receiptPostedAt);
+  // The receipt names the user in Jira, but the app itself stores no account IDs (no personal data in KVS).
+  assert.ok(text.includes('"mention"'));
+  assert.ok(!JSON.stringify([...world.kv.values()]).includes('acc-1'));
 });
 
 test('Console lists only launches the viewer can see, with policy health', async () => {

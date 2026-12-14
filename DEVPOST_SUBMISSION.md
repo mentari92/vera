@@ -2,9 +2,11 @@
 
 **Tagline:** Turns live Confluence policy tables into a version pinned launch gate in Jira that flags Policy Drift when rules change.
 
-**Category:** Apps for Business Teams
-**Bonus track:** Best Agents (Rovo agent `Vera.` with 4 Forge actions)
-**Built by:** Mentari Rahman, Mentarich LLC
+- **Category:** Apps for Business Teams
+- **Bonus track:** Best Agents (Rovo agent `Vera.` with 4 Forge actions)
+- **Built by:** Mentari Rahman, Mentarich LLC
+- **Source code:** https://github.com/mentari92/vera (MIT)
+- **Forge installation link:** pending. Generate it in the Developer Console (Distribution, Edit, set status to Sharing): https://developer.atlassian.com/console/myapps/31754d75-a777-4307-be2b-7287bea19719/manage/distribution
 
 ## Inspiration
 
@@ -79,4 +81,4 @@ Atlassian Forge, Forge UI Kit, Forge KVS, Forge async events, Rovo agents and ac
 2. Open any issue, add the Vera. Launch Gate panel and click **Load Sample Workspace**.
 3. Edit the `FIN-02` limit in the Ads, Marketing, Legal & Finance Gate page from 40 to 30 and reload the issue.
 
-Source code is MIT licensed.
+Source code (MIT): https://github.com/mentari92/vera

@@ -31,18 +31,18 @@ const safe = (handler) => async (req) => {
 
 resolver.define('getIssueState', safe((req) => vera.getIssueState(issueKeyFrom(req))));
 
-resolver.define('runAudit', safe(async (req) => ({ clearance: await vera.runAudit(issueKeyFrom(req), { accountId: req.context.accountId }) })));
+resolver.define('runAudit', safe(async (req) => ({ clearance: await vera.runAudit(issueKeyFrom(req)) })));
 
 resolver.define(
   'saveFacts',
   safe(async (req) => {
     const { values, packs } = req.payload || {};
-    const clearance = await vera.saveFactsAndAudit(issueKeyFrom(req), values || {}, packs, req.context.accountId);
+    const clearance = await vera.saveFactsAndAudit(issueKeyFrom(req), values || {}, packs);
     return { clearance };
   })
 );
 
-resolver.define('loadSampleWorkspace', safe((req) => vera.loadSampleWorkspace({ issueKey: issueKeyFrom(req), accountId: req.context.accountId })));
+resolver.define('loadSampleWorkspace', safe((req) => vera.loadSampleWorkspace({ issueKey: issueKeyFrom(req) })));
 
 resolver.define('createFixTasks', safe((req) => vera.createFixTasks(issueKeyFrom(req))));
 
@@ -72,7 +72,7 @@ resolver.define(
   'seedSamples',
   safe((req) => {
     const { spaceId, reset } = req.payload || {};
-    return vera.loadSampleWorkspace({ spaceId, resetContent: Boolean(reset), accountId: req.context.accountId });
+    return vera.loadSampleWorkspace({ spaceId, resetContent: Boolean(reset) });
   })
 );
 

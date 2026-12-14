@@ -103,3 +103,11 @@ No issues found.
 ## Git
 
 A new repository was initialised in `/Users/mentarirahman/Documents/Vera` (your home folder is itself a git repository, so committing from there would have captured unrelated files). One local commit, no remote.
+
+## Follow-up (2026-12-14, day session)
+
+- **Development install removed.** `forge uninstall -i eecb33d1-1897-4f83-8e63-ea35e5e9aed1` succeeded; `forge install list` now shows only the production installation (7523aa83-d3eb-4de0-8c37-884c2bb53545), connected to Jira (required) and Confluence.
+- **Rovo status.** Not enabled. Admin shows Jira and Confluence on the Standard plan, "AI and Rovo" access with no apps blocked, 0 Rovo credits used, and no agents listed. Jira and Confluence show no Rovo chat entry, and `rovo.isEnabled()` returns false in the panel. The only way offered in Admin (Apps, Atlassian apps, Add app) is the **Teamwork Collection** free trial, which includes "Rovo agents". I did not start that trial because it changes the site's plan and billing. The 4 Rovo actions were therefore not tested live.
+- **Privacy.** The app no longer stores Atlassian account IDs in KVS (`auditedBy` and `updatedBy` removed), so the Distribution form answer "Stores personal data? No" is accurate. The audit receipt still names the user through a Jira mention in the comment itself. Deployed to production v2.2.0; 47 of 47 tests pass, `forge lint` clean.
+- **GitHub.** Public repository https://github.com/mentari92/vera, `main` pushed.
+- **Installation link.** Distribution status is "Not sharing". Enabling it needs your declarations (company, support contact, privacy policy, terms), so it was left for you.

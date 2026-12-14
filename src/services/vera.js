@@ -193,10 +193,9 @@ async function persistClearance(clearance, actor) {
  * @param {string} issueKey
  * @param {object} options
  * @param {boolean} [options.persist=true] - false for read-only callers (Rovo GET actions)
- * @param {string} [options.accountId] - who triggered the audit (stored for the receipt)
  * @param {object} [options.loaded] - result of loadPolicies() when the caller already has it
  */
-export async function runAudit(issueKey, { persist = true, accountId = null, loaded = null } = {}) {
+export async function runAudit(issueKey, { persist = true, loaded = null } = {}) {
   const facts = await store.getFacts(issueKey);
   const { policies, confluence: status } = loaded || (await loadPolicies());
   if (policies.length === 0) {
@@ -219,7 +218,6 @@ export async function runAudit(issueKey, { persist = true, accountId = null, loa
     counts: evaluation.counts,
     findings: evaluation.findings,
     auditedAt,
-    auditedBy: accountId,
     policies: applicable.map(policySummary),
     pinnedRules: cleared ? pinRules(rules) : (previous && previous.pinnedRules) || null,
     clearedAt: cleared ? auditedAt : (previous && previous.clearedAt) || null,
@@ -315,17 +313,16 @@ export async function getIssueState(issueKey) {
 }
 
 /** Saves launch facts from the editor (only fields known to the catalog or the policies) and re-audits. */
-export async function saveFactsAndAudit(issueKey, values, packs, accountId) {
+export async function saveFactsAndAudit(issueKey, values, packs) {
   const loaded = await loadPolicies();
   const { rules } = buildRuleSet(loaded.policies);
   const validPacks = Array.isArray(packs) ? packs.map(String).filter((id) => loaded.policies.some((p) => p.pageId === id)) : null;
   await store.setFacts(issueKey, {
     values: sanitizeFacts(values, rules.map((r) => r.field)),
     packs: validPacks && validPacks.length ? validPacks : null,
-    updatedAt: now(),
-    updatedBy: accountId
+    updatedAt: now()
   });
-  return runAudit(issueKey, { accountId, loaded });
+  return runAudit(issueKey, { loaded });
 }
 
 /** Global page data: setup health, tracked launches the user can see and policy health. */
@@ -378,7 +375,7 @@ export async function getConsoleState() {
  * @param {string} [options.issueKey] - issue that receives the demo facts
  * @param {boolean} [options.resetContent] - overwrite existing sample pages with the original values
  */
-export async function loadSampleWorkspace({ spaceId, issueKey, resetContent = false, accountId = null } = {}) {
+export async function loadSampleWorkspace({ spaceId, issueKey, resetContent = false } = {}) {
   const status = await confluence.checkConnection();
   if (!status.connected) throw new VeraError(status.reason);
   const spaces = await confluence.listSpaces();
@@ -417,8 +414,8 @@ export async function loadSampleWorkspace({ spaceId, issueKey, resetContent = fa
 
   let clearance = null;
   if (issueKey) {
-    await store.setFacts(issueKey, { values: { ...DEMO_FACTS }, packs: null, updatedAt: now(), updatedBy: accountId });
-    clearance = await runAudit(issueKey, { accountId });
+    await store.setFacts(issueKey, { values: { ...DEMO_FACTS }, packs: null, updatedAt: now() });
+    clearance = await runAudit(issueKey);
   }
   return { space: { id: space.id, name: space.name, key: space.key }, pages, clearance };
 }

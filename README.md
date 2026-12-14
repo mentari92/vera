@@ -6,6 +6,12 @@ Growth teams write launch policies in Confluence and ship launches from Jira. Ch
 
 Vera. flags conflicts against your Confluence policies. It does not certify legal compliance.
 
+| | |
+| --- | --- |
+| Source code | https://github.com/mentari92/vera |
+| Forge installation link | Pending. Generated from the Developer Console once distribution is set to Sharing: https://developer.atlassian.com/console/myapps/31754d75-a777-4307-be2b-7287bea19719/manage/distribution |
+| Live demo site | https://vera-launch.atlassian.net (project `GROW`, issue `GROW-1`) |
+
 ## What it does
 
 - **Policy table compiler.** Reads Confluence pages labeled `vera-policy` (ADF body) and compiles every table with the header `Rule ID | Field | Check | Limit | Severity | Owner | Rationale`. Nothing is hardcoded: edit a cell and the next audit uses it.
