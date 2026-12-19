@@ -117,3 +117,10 @@ A new repository was initialised in `/Users/mentarirahman/Documents/Vera` (your 
 - GROW-1 cleaned: old DRIFTED receipt comment deleted (HTTP 204) and test sub-task GROW-3 deleted (HTTP 204). Deleting GROW-3 first returned 403 because the site admin was not a GROW project admin; Mentari was added to the GROW "Administrators" project role, then the delete succeeded. GROW-1 re-audited in production: Cleared, 100/100, Ads policy v5, Mobile v2, Web v2, 18 of 18 rules passed, one Vera. Launch Gate panel.
 - Teamwork Collection trial checked read only up to the final "Start trial" screen: "Start your free 14-day Teamwork Collection Standard trial", "$0 today, then $15 per user / month after your trial", agreement to the Atlassian Customer Agreement, no card form. It is a paid subscription after 14 days, so it was not started and Rovo stays out of the live demo.
 - README.md and DEVPOST_SUBMISSION.md now carry exactly two placeholders: [INSTALLATION_LINK] and [YOUTUBE_DEMO_URL].
+
+## Submission prep (2026-12-19)
+
+- README gained a "Privacy & Data Handling" section (anchor `#privacy--data-handling`), used as the privacy policy URL.
+- Distribution set to "Sharing with anyone" (vendor Mentarich LLC, support https://github.com/mentari92/vera/issues, privacy and terms URLs on GitHub, personal data: No). Marketplace listing status: "Not currently listed on Marketplace". The installation link is in README.md and DEVPOST_SUBMISSION.md.
+- 4 screenshots captured live at 1440x900 into `docs/screenshots/`. The temporary FIN-02 edit made Ads policy v6 (30); restoring 40 made v7. The temporary receipt comment was deleted and GROW-1 re-audited: Cleared, 100/100, Ads v7, Mobile v2, Web v2, no comments, no sub-tasks.
+- Fix: a new audit now clears `receiptPostedAt`, so the panel no longer shows "receipt posted" from an older audit. Deployed to production 2.3.0.

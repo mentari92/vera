@@ -5,10 +5,11 @@ For recording with your own voice. Spoken lines are plain paragraphs. Screen act
 ## Before you record
 
 - Use the production app only (the development install was removed, so each issue now shows one "Vera. Launch Gate" panel).
-- Current live state: `GROW-1` is **Cleared**, Launch Confidence **100/100**, tags **Ads policy v5 · Mobile policy v2 · Web policy v2**. FIN-02 in the Ads page has Limit **40**.
-- After your edit, the Ads page becomes **v6** and the panel will say `FIN-02: limit changed from 40 to 30 in Policy v6`, score **91/100**, finding `Ticket: 35 vs Policy limit: max 30.`
+- Current live state: `GROW-1` is **Cleared**, Launch Confidence **100/100**, tags **Ads policy v7 · Mobile policy v2 · Web policy v2**. FIN-02 in the Ads page has Limit **40**.
+- After your edit, the Ads page becomes **v8** and the panel will say `FIN-02: limit changed from 40 to 30 in Policy v8`, score **91/100**, finding `Ticket: 35 vs Policy limit: max 30.`
 - Open three browser tabs first: Jira `GROW-1`, the Confluence page "Vera. Policy: Ads, Marketing, Legal & Finance Gate" (already in edit mode is fine), and Jira filters (Filters, then Search work items, switched to JQL).
 - GROW-1 is clean: no sub-tasks and no comments. The overnight test sub-task GROW-3 and the old DRIFTED receipt were deleted, so the sub-task and receipt you create on camera are the only ones on screen.
+- Every Confluence edit adds a page version. The Ads page is at v7 after the screenshot session on 2026-12-19 (v6 was the temporary 30, v7 restored 40). If you rehearse an edit first, add 2 to every version number in this script.
 - After recording, reset with Vera. Console, "Reset sample values", then "Re-audit" on GROW-1 so the site is Cleared again for judges.
 
 ## Script
@@ -29,7 +30,7 @@ Finance just lowered the maximum discount from 40 percent to 30. I change one ce
 
 A few seconds later, the same ticket says Drifted.
 
-Vera. caught the edit in Confluence, compared version 6 of the page with the version this launch was cleared against, and found the exact row that changed. FIN-02: limit changed from 40 to 30.
+Vera. caught the edit in Confluence, compared version 8 of the page with the version this launch was cleared against, and found the exact row that changed. FIN-02: limit changed from 40 to 30.
 
 The ticket offers 35 percent. That was fine on Monday. Under today's rule it is a conflict, and the link takes you straight to the page version that says so.
 
@@ -47,7 +48,7 @@ Then I post an audit receipt. It is a normal Jira comment with the verdict, the 
 
 Because the verdict is stored on the issue, it is searchable. veraState equals DRIFTED gives me every launch that was approved under a rule that no longer exists. You can put that on a dashboard or use it in an automation.
 
-**[2:35 to 3:05] Open Apps, then Vera. Console. Show the health strip, the Drifted filter, and the policies table with "FIN-02: limit changed from 40 to 30 in Policy v6".]**
+**[2:35 to 3:05] Open Apps, then Vera. Console. Show the health strip, the Drifted filter, and the policies table with "FIN-02: limit changed from 40 to 30 in Policy v8".]**
 
 The Vera. Console gives the whole picture. Jira and Confluence are connected, three policies are tracked, one launch has drifted. Each policy shows its version, how many rules it compiled, whether the table is valid, and the latest change.
 
@@ -61,7 +62,7 @@ It runs entirely on Atlassian, with no outside servers. Vera. flags conflicts ag
 
 ## Words to stress
 
-- "Drifted" and "version 6": the moment of the demo.
+- "Drifted" and "version 8": the moment of the demo.
 - "35 percent" and "30": the concrete conflict.
 - "never shows a green result it did not earn": the honesty point.
 

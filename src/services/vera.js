@@ -224,7 +224,7 @@ export async function runAudit(issueKey, { persist = true, loaded = null } = {})
     driftDiffs: cleared ? [] : driftDiffs,
     duplicates,
     fixTasks: (previous && previous.fixTasks) || {},
-    receiptPostedAt: (previous && previous.receiptPostedAt) || null,
+    receiptPostedAt: null, // A receipt describes one audit; a new audit needs a new receipt.
     source: applicable.some((p) => p.source === 'cache') ? 'cache' : 'live',
     confluence: status
   };
