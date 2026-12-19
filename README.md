@@ -86,6 +86,17 @@ Installing into Confluence is required for reading policy pages and receiving pa
 4. Reload the issue. The badge and panel show `DRIFTED` with `FIN-02: limit changed from 40 to 30`.
 5. Click **Create Fix Sub-tasks** and **Post Audit Receipt**, or search Jira with `veraState = "DRIFTED"`.
 
+## Privacy & Data Handling
+
+Vera. runs entirely on Atlassian Forge (Runs on Atlassian). It has no external egress, no remote back end and no third party services.
+
+- **No personal data.** Vera. does not store personal data or Atlassian account IDs.
+- **What is stored.** Forge KVS holds only compiled policy rules (Confluence page ID, title, version and rule rows), the launch facts entered on an issue, and launch verdicts with their pinned rule hashes.
+- **What is written to Jira.** The verdict is mirrored to an issue entity property (`veraState`, `veraScore`, `veraConflicts`) for JQL. Fix sub-tasks and audit receipt comments are ordinary Jira content created as the clicking user, and the receipt mentions that user in the comment itself.
+- **Access.** Data stays inside your Atlassian site and follows Jira and Confluence permissions (see Security notes).
+
+Questions: https://github.com/mentari92/vera/issues
+
 ## Security notes
 
 - Resolvers read the issue key from the Forge context, never from the client payload.

@@ -2,7 +2,7 @@
  * Forge Key-Value Storage access. All keys follow the schema in docs/ARCHITECTURE.md:
  *   policy:index                 -> string[] of tracked Confluence page IDs
  *   policy:compiled:{pageId}     -> compiled policy (rules, version, lint warnings, last change)
- *   launch:facts:{issueKey}      -> { values, packs, updatedAt, updatedBy }
+ *   launch:facts:{issueKey}      -> { values, packs, updatedAt }
  *   launch:clearance:{issueKey}  -> latest audit / clearance record
  *   launch:index                 -> string[] of audited issue keys
  *
