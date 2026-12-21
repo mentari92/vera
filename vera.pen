@@ -1,0 +1,2324 @@
+{
+  "version": "2.21",
+  "children": [
+    {
+      "type": "frame",
+      "id": "LJMmw",
+      "x": 0,
+      "y": 0,
+      "name": "Vera. Launch Gate — Issue Panel",
+      "clip": true,
+      "width": 880,
+      "fill": "$bg-surface",
+      "cornerRadius": 10,
+      "stroke": "$border-hairline",
+      "strokeWidth": 1,
+      "layout": "vertical",
+      "gap": 16,
+      "padding": 24,
+      "children": [
+        {
+          "type": "frame",
+          "id": "yUrvh",
+          "name": "Gate Header Card",
+          "width": "fill_container",
+          "fill": "$bg-sunken",
+          "cornerRadius": 8,
+          "stroke": "$border-hairline",
+          "strokeWidth": 1,
+          "gap": 16,
+          "padding": [
+            16,
+            20
+          ],
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "k1dHl",
+              "name": "Score and Identity",
+              "gap": 16,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "A4ffa",
+                  "name": "Confidence Ring",
+                  "width": 64,
+                  "height": 64,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "U0noI",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Ring Track",
+                      "innerRadius": 0.78,
+                      "fill": "#E4E6EA",
+                      "width": 64,
+                      "height": 64
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "YLDrB",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Ring Arc",
+                      "innerRadius": 0.78,
+                      "startAngle": -90,
+                      "sweepAngle": 327,
+                      "fill": "$state-drifted-bar",
+                      "width": 64,
+                      "height": 64
+                    },
+                    {
+                      "type": "frame",
+                      "id": "wHWcE",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Score Center",
+                      "width": 64,
+                      "height": 64,
+                      "layout": "vertical",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "aJf58",
+                          "name": "Score Value",
+                          "fill": "$ink-primary",
+                          "content": "91",
+                          "lineHeight": 1,
+                          "fontFamily": "IBM Plex Sans",
+                          "fontSize": 18,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "J0ThKI",
+                          "name": "Score Denom",
+                          "fill": "$ink-muted",
+                          "content": "/100",
+                          "lineHeight": 1.1,
+                          "fontFamily": "IBM Plex Mono",
+                          "fontSize": 10,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "sShCl",
+                  "name": "Verdict Meta",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "ukd5W",
+                      "name": "Verdict Row",
+                      "gap": 10,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "n48uKb",
+                          "name": "Verdict Badge",
+                          "fill": "$state-drifted-bg",
+                          "cornerRadius": 4,
+                          "stroke": "#F5CD47",
+                          "strokeWidth": 1,
+                          "padding": [
+                            3,
+                            8
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "V5leVH",
+                              "name": "Verdict Badge Text",
+                              "fill": "$state-drifted",
+                              "content": "DRIFTED",
+                              "fontFamily": "IBM Plex Sans",
+                              "fontSize": 11,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "BGZeH",
+                          "name": "Gate Headline",
+                          "fill": "$ink-primary",
+                          "content": "Launch Confidence 91/100 · 1 blocking conflict · 17 passing",
+                          "fontFamily": "IBM Plex Sans",
+                          "fontSize": 14,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "pHame",
+                      "name": "Pinned Policy Chips",
+                      "gap": 6,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "ErELG",
+                          "name": "Ads policy v2",
+                          "fill": "$state-drifted-bg",
+                          "cornerRadius": 4,
+                          "stroke": "$border-hairline",
+                          "strokeWidth": 1,
+                          "padding": [
+                            2,
+                            8
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "FPuSt",
+                              "name": "Ads policy v2 Text",
+                              "fill": "$state-drifted",
+                              "content": "Ads policy v2",
+                              "fontFamily": "IBM Plex Mono",
+                              "fontSize": 11,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "WffNA",
+                          "name": "Mobile policy v1",
+                          "fill": "$bg-surface",
+                          "cornerRadius": 4,
+                          "stroke": "$border-hairline",
+                          "strokeWidth": 1,
+                          "padding": [
+                            2,
+                            8
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "VX9YI",
+                              "name": "Mobile policy v1 Text",
+                              "fill": "$ink-secondary",
+                              "content": "Mobile policy v1",
+                              "fontFamily": "IBM Plex Mono",
+                              "fontSize": 11,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "i8nX7",
+                          "name": "Web policy v1",
+                          "fill": "$bg-surface",
+                          "cornerRadius": 4,
+                          "stroke": "$border-hairline",
+                          "strokeWidth": 1,
+                          "padding": [
+                            2,
+                            8
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "HhC8o",
+                              "name": "Web policy v1 Text",
+                              "fill": "$ink-secondary",
+                              "content": "Web policy v1",
+                              "fontFamily": "IBM Plex Mono",
+                              "fontSize": 11,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "DtV2O",
+              "name": "Re-audit CTA",
+              "fill": "$brand-cobalt",
+              "cornerRadius": 6,
+              "padding": [
+                8,
+                14
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "mmgzL",
+                  "name": "Re-audit CTA Label",
+                  "fill": "#FFFFFF",
+                  "content": "Re-audit",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 13,
+                  "fontWeight": "600"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "lbsIM",
+          "name": "Policy Drift Callout",
+          "width": "fill_container",
+          "fill": "$state-drifted-bg",
+          "cornerRadius": 6,
+          "stroke": "$state-drifted-bar",
+          "strokeWidth": {
+            "top": 1,
+            "right": 1,
+            "bottom": 1,
+            "left": 4
+          },
+          "layout": "vertical",
+          "gap": 8,
+          "padding": [
+            14,
+            16
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "MNyyr",
+              "name": "Drift Header",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "GjXhm",
+                  "name": "Drift Title",
+                  "fill": "$ink-primary",
+                  "content": "Policy Drift detected — rules changed since last clearance",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 13,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "D2ElwZ",
+                  "name": "Open Policy Link",
+                  "fill": "$brand-cobalt",
+                  "content": "Open Confluence Policy v2",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 12,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "hWVtu",
+              "name": "Visual Diff Row",
+              "gap": 8,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "NLXpM",
+                  "name": "Rule Tag",
+                  "fill": "#FFFFFF",
+                  "cornerRadius": 4,
+                  "stroke": "#E2B203",
+                  "strokeWidth": 1,
+                  "padding": [
+                    3,
+                    8
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "jYUSr",
+                      "name": "Rule Tag Text",
+                      "fill": "$ink-primary",
+                      "content": "FIN-02",
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 11,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "hIAj8",
+                  "name": "Field Name",
+                  "fill": "$ink-secondary",
+                  "content": "discount_pct limit changed:",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 12,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "frame",
+                  "id": "umDzn",
+                  "name": "Old Value",
+                  "fill": "#FFFFFF",
+                  "cornerRadius": 4,
+                  "stroke": "$border-hairline",
+                  "strokeWidth": 1,
+                  "padding": [
+                    3,
+                    8
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "UnszU",
+                      "name": "Old Value Text",
+                      "fill": "$ink-muted",
+                      "content": "40% (v1)",
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 11,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "ZA4pN",
+                  "name": "Arrow",
+                  "fill": "$state-drifted",
+                  "content": "→",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 12,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "frame",
+                  "id": "yamhu",
+                  "name": "New Value",
+                  "fill": "$state-blocked-bg",
+                  "cornerRadius": 4,
+                  "stroke": "#FD9891",
+                  "strokeWidth": 1,
+                  "padding": [
+                    3,
+                    8
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "l4viz",
+                      "name": "New Value Text",
+                      "fill": "$state-blocked",
+                      "content": "30% (v2)",
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 11,
+                      "fontWeight": "700"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "e3mnen",
+              "name": "Drift Sub",
+              "fill": "$ink-secondary",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Cleared on 12/21/2026, 10:21 AM against Ads policy v1. Re-audit after fixing the launch, or update the facts if the new limit is met.",
+              "lineHeight": 1.4,
+              "fontFamily": "IBM Plex Sans",
+              "fontSize": 12,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "rmmG5",
+          "name": "Findings Ledger",
+          "clip": true,
+          "width": "fill_container",
+          "cornerRadius": 8,
+          "stroke": "$border-hairline",
+          "strokeWidth": 1,
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "Brqsx",
+              "name": "Table Header",
+              "width": "fill_container",
+              "fill": "$bg-sunken",
+              "stroke": "$border-hairline",
+              "strokeWidth": {
+                "bottom": 1
+              },
+              "gap": 12,
+              "padding": [
+                10,
+                14
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "UiDqn",
+                  "name": "Col SEVERITY",
+                  "fill": "$ink-muted",
+                  "textGrowth": "fixed-width",
+                  "width": 110,
+                  "content": "SEVERITY",
+                  "fontFamily": "IBM Plex Mono",
+                  "fontSize": 10,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "LGgBx",
+                  "name": "Col RULE & EVIDENCE",
+                  "fill": "$ink-muted",
+                  "textGrowth": "fixed-width",
+                  "width": 360,
+                  "content": "RULE & EVIDENCE",
+                  "fontFamily": "IBM Plex Mono",
+                  "fontSize": 10,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "l46cl",
+                  "name": "Col SOURCE POLICY",
+                  "fill": "$ink-muted",
+                  "textGrowth": "fixed-width",
+                  "width": 230,
+                  "content": "SOURCE POLICY",
+                  "fontFamily": "IBM Plex Mono",
+                  "fontSize": 10,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "oB0Hu",
+                  "name": "Col OWNER",
+                  "fill": "$ink-muted",
+                  "textGrowth": "fixed-width",
+                  "width": 80,
+                  "content": "OWNER",
+                  "fontFamily": "IBM Plex Mono",
+                  "fontSize": 10,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "PAoiY",
+              "name": "Finding Row FIN-02",
+              "width": "fill_container",
+              "fill": "$bg-surface",
+              "gap": 12,
+              "padding": 14,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "KYl8G",
+                  "name": "Sev Cell",
+                  "width": 110,
+                  "layout": "vertical",
+                  "gap": 4,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "BBkGW",
+                      "name": "Blocker",
+                      "fill": "$state-blocked-bg",
+                      "cornerRadius": 4,
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "egAiV",
+                          "name": "Blocker Text",
+                          "fill": "$state-blocked",
+                          "content": "BLOCKER",
+                          "fontFamily": "IBM Plex Sans",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "oFuB2",
+                      "name": "Conflict",
+                      "fill": "$state-blocked-bg",
+                      "cornerRadius": 4,
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "p4K3r",
+                          "name": "Conflict Text",
+                          "fill": "$state-blocked",
+                          "content": "CONFLICT",
+                          "fontFamily": "IBM Plex Sans",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "xKcfH",
+                  "name": "Evidence Cell",
+                  "width": 360,
+                  "layout": "vertical",
+                  "gap": 4,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "y9gtx",
+                      "name": "Rule Line",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "QRDZt",
+                          "name": "Rule Code",
+                          "fill": "$ink-primary",
+                          "content": "FIN-02",
+                          "fontFamily": "IBM Plex Mono",
+                          "fontSize": 12,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "uymDD",
+                          "name": "Rule Field",
+                          "fill": "$ink-secondary",
+                          "content": "discount_pct",
+                          "fontFamily": "IBM Plex Mono",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "jRyaY",
+                      "name": "Rule Msg",
+                      "fill": "$ink-secondary",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Ticket value 35 exceeds Confluence policy limit max 30.",
+                      "lineHeight": 1.4,
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "PYEGc",
+                  "name": "Source Cell",
+                  "width": 230,
+                  "layout": "vertical",
+                  "gap": 2,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "aJvak",
+                      "name": "Source Link",
+                      "fill": "$brand-cobalt",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Ads, Marketing, Legal & Finance Gate v2",
+                      "lineHeight": 1.35,
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 12,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "text",
+                      "id": "KiaiT",
+                      "name": "Hash Tag",
+                      "fill": "$ink-muted",
+                      "content": "sha256: 9f4c...b21a",
+                      "fontFamily": "IBM Plex Mono",
+                      "fontSize": 10,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "vsOPX",
+                  "name": "Owner Cell",
+                  "fill": "$ink-primary",
+                  "textGrowth": "fixed-width",
+                  "width": 80,
+                  "content": "Finance",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 12,
+                  "fontWeight": "500"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "cc5Pu",
+          "name": "Action Bar",
+          "width": "fill_container",
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "xTI14",
+              "name": "Primary Actions",
+              "gap": 8,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "i5iIPe",
+                  "name": "Create Fix Btn",
+                  "fill": "$bg-surface",
+                  "cornerRadius": 6,
+                  "stroke": "$border-hairline",
+                  "strokeWidth": 1,
+                  "padding": [
+                    8,
+                    14
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "rI7AA",
+                      "name": "Create Fix Btn Label",
+                      "fill": "$ink-primary",
+                      "content": "Create Fix Sub-tasks (1)",
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 13,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "s3ddLL",
+                  "name": "Post Receipt Btn",
+                  "fill": "$bg-surface",
+                  "cornerRadius": 6,
+                  "stroke": "$border-hairline",
+                  "strokeWidth": 1,
+                  "padding": [
+                    8,
+                    14
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "lmhxv",
+                      "name": "Post Receipt Btn Label",
+                      "fill": "$ink-primary",
+                      "content": "Post Audit Receipt",
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 13,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "lW9DB",
+                  "name": "Ask Rovo Btn",
+                  "fill": "$brand-cobalt-bg",
+                  "cornerRadius": 6,
+                  "stroke": "#85B8FF",
+                  "strokeWidth": 1,
+                  "padding": [
+                    8,
+                    14
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "b8L8lw",
+                      "name": "Ask Rovo Label",
+                      "fill": "$brand-cobalt",
+                      "content": "Ask Vera in Rovo",
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 13,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "reTWd",
+              "name": "Secondary Toggles",
+              "gap": 14,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "cBvqx",
+                  "name": "Passing Toggle",
+                  "fill": "$ink-secondary",
+                  "content": "Show 17 passing rules",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 12,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "o7ViK",
+                  "name": "Facts Toggle",
+                  "fill": "$brand-cobalt",
+                  "content": "Edit launch facts",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 12,
+                  "fontWeight": "600"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "OaQP4",
+          "name": "Footer Meta",
+          "width": "fill_container",
+          "stroke": "$border-hairline",
+          "strokeWidth": {
+            "top": 1
+          },
+          "padding": [
+            10,
+            0,
+            0,
+            0
+          ],
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "HeIhf",
+              "name": "Audit Time",
+              "fill": "$ink-muted",
+              "content": "Last audited 12/21/2026, 10:21 AM · Runs 100% on Atlassian Forge",
+              "fontFamily": "IBM Plex Mono",
+              "fontSize": 11,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "mPqvC",
+              "name": "Disclaimer",
+              "fill": "$ink-muted",
+              "content": "Flags conflicts against Confluence policies. Does not certify legal compliance.",
+              "fontFamily": "IBM Plex Sans",
+              "fontSize": 11,
+              "fontWeight": "normal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "W02284",
+      "x": 940,
+      "y": 0,
+      "name": "Vera. Console — Global Page",
+      "clip": true,
+      "width": 1200,
+      "fill": "$bg-surface",
+      "cornerRadius": 10,
+      "stroke": "$border-hairline",
+      "strokeWidth": 1,
+      "layout": "vertical",
+      "gap": 20,
+      "padding": 28,
+      "children": [
+        {
+          "type": "frame",
+          "id": "a6W2ka",
+          "name": "Console Top Header",
+          "width": "fill_container",
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "MY1L0",
+              "name": "Brand Col",
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "FW1sw",
+                  "name": "Brand Line",
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "h7XdDJ",
+                      "name": "Console Title",
+                      "fill": "$ink-primary",
+                      "content": "Vera. Console",
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 22,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "rbvRb",
+                      "name": "RoA Pill",
+                      "fill": "$state-cleared-bg",
+                      "cornerRadius": 4,
+                      "padding": [
+                        3,
+                        8
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "l16D6",
+                          "name": "RoA Pill Text",
+                          "fill": "$state-cleared",
+                          "content": "RUNS ON ATLASSIAN",
+                          "fontFamily": "IBM Plex Sans",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "Fc0gv",
+                  "name": "Console Sub",
+                  "fill": "$ink-secondary",
+                  "content": "Version-pinned launch gate built directly from your Confluence policy tables.",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "pkcDU",
+              "name": "Connection Strip",
+              "gap": 8,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "S1ROk",
+                  "name": "Jira Pill",
+                  "fill": "$bg-sunken",
+                  "cornerRadius": 6,
+                  "stroke": "$border-hairline",
+                  "strokeWidth": 1,
+                  "gap": 6,
+                  "padding": [
+                    5,
+                    10
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "TBcxn",
+                      "name": "Jira Dot",
+                      "fill": "$state-cleared",
+                      "width": 7,
+                      "height": 7
+                    },
+                    {
+                      "type": "text",
+                      "id": "wN1Pg",
+                      "name": "Jira Lbl",
+                      "fill": "$ink-primary",
+                      "content": "Jira: Connected",
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 12,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "MGHO6",
+                  "name": "Confluence Pill",
+                  "fill": "$bg-sunken",
+                  "cornerRadius": 6,
+                  "stroke": "$border-hairline",
+                  "strokeWidth": 1,
+                  "gap": 6,
+                  "padding": [
+                    5,
+                    10
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "UE3Wk",
+                      "name": "Confluence Dot",
+                      "fill": "$state-cleared",
+                      "width": 7,
+                      "height": 7
+                    },
+                    {
+                      "type": "text",
+                      "id": "l8dwEc",
+                      "name": "Confluence Lbl",
+                      "fill": "$ink-primary",
+                      "content": "Confluence: Connected",
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 12,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "ldxed",
+          "name": "Real Portfolio Metrics",
+          "width": "fill_container",
+          "gap": 14,
+          "children": [
+            {
+              "type": "frame",
+              "id": "Hyvl3",
+              "name": "KPI NEEDS ACTION",
+              "width": "fill_container",
+              "fill": "$state-drifted-bg",
+              "cornerRadius": 8,
+              "stroke": "$state-drifted-bar",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "gap": 6,
+              "padding": [
+                14,
+                18
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "JGH4R",
+                  "name": "NEEDS ACTION Label",
+                  "fill": "$ink-muted",
+                  "content": "NEEDS ACTION",
+                  "fontFamily": "IBM Plex Mono",
+                  "fontSize": 10,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "yY1v5",
+                  "name": "NEEDS ACTION Value",
+                  "fill": "$state-drifted",
+                  "content": "1 Drifted",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 22,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "qCYRi",
+                  "name": "NEEDS ACTION Sub",
+                  "fill": "$ink-secondary",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "FIN-02 limit changed 40 → 30 in Policy v2",
+                  "lineHeight": 1.35,
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "VsOaG",
+              "name": "KPI TRACKED LAUNCHES",
+              "width": "fill_container",
+              "fill": "$bg-sunken",
+              "cornerRadius": 8,
+              "stroke": "$border-hairline",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "gap": 6,
+              "padding": [
+                14,
+                18
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "NVSVP",
+                  "name": "TRACKED LAUNCHES Label",
+                  "fill": "$ink-muted",
+                  "content": "TRACKED LAUNCHES",
+                  "fontFamily": "IBM Plex Mono",
+                  "fontSize": 10,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "hhJf4",
+                  "name": "TRACKED LAUNCHES Value",
+                  "fill": "$ink-primary",
+                  "content": "1 Issue",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 22,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "toEXD",
+                  "name": "TRACKED LAUNCHES Sub",
+                  "fill": "$ink-secondary",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Avg Launch Confidence 91/100 · 0 Blocked",
+                  "lineHeight": 1.35,
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "JrUY6",
+              "name": "KPI COMPILED POLICIES",
+              "width": "fill_container",
+              "fill": "$bg-sunken",
+              "cornerRadius": 8,
+              "stroke": "$border-hairline",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "gap": 6,
+              "padding": [
+                14,
+                18
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "Bj7ZA",
+                  "name": "COMPILED POLICIES Label",
+                  "fill": "$ink-muted",
+                  "content": "COMPILED POLICIES",
+                  "fontFamily": "IBM Plex Mono",
+                  "fontSize": 10,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "q8kqiS",
+                  "name": "COMPILED POLICIES Value",
+                  "fill": "$ink-primary",
+                  "content": "18 Rules",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 22,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "Tr7rw",
+                  "name": "COMPILED POLICIES Sub",
+                  "fill": "$ink-secondary",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "3 Confluence pages · All tables Valid",
+                  "lineHeight": 1.35,
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "j0j53d",
+          "name": "Tracked Launches Section",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 10,
+          "children": [
+            {
+              "type": "frame",
+              "id": "l4LIh4",
+              "name": "Launches Header",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "U7QIbq",
+                  "name": "Launches Title",
+                  "fill": "$ink-primary",
+                  "content": "Tracked launches",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 15,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "frame",
+                  "id": "BJDB6",
+                  "name": "Filter Bar",
+                  "fill": "$bg-sunken",
+                  "cornerRadius": 6,
+                  "stroke": "$border-hairline",
+                  "strokeWidth": 1,
+                  "gap": 6,
+                  "padding": 3,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "laxI0",
+                      "name": "Filter All (1)",
+                      "fill": "$bg-surface",
+                      "cornerRadius": 4,
+                      "stroke": "$border-hairline",
+                      "strokeWidth": 1,
+                      "padding": [
+                        5,
+                        10
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "lm8J3",
+                          "name": "Filter Text All (1)",
+                          "fill": "$ink-primary",
+                          "content": "All (1)",
+                          "fontFamily": "IBM Plex Sans",
+                          "fontSize": 12,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "gshlq",
+                      "name": "Filter Drifted (1)",
+                      "fill": "#00000000",
+                      "cornerRadius": 4,
+                      "padding": [
+                        5,
+                        10
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Ann5v",
+                          "name": "Filter Text Drifted (1)",
+                          "fill": "$ink-secondary",
+                          "content": "Drifted (1)",
+                          "fontFamily": "IBM Plex Sans",
+                          "fontSize": 12,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "W5N50",
+                      "name": "Filter Blocked (0)",
+                      "fill": "#00000000",
+                      "cornerRadius": 4,
+                      "padding": [
+                        5,
+                        10
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "OiKnT",
+                          "name": "Filter Text Blocked (0)",
+                          "fill": "$ink-secondary",
+                          "content": "Blocked (0)",
+                          "fontFamily": "IBM Plex Sans",
+                          "fontSize": 12,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "JHTvD",
+                      "name": "Filter Cleared (0)",
+                      "fill": "#00000000",
+                      "cornerRadius": 4,
+                      "padding": [
+                        5,
+                        10
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "ghXLy",
+                          "name": "Filter Text Cleared (0)",
+                          "fill": "$ink-secondary",
+                          "content": "Cleared (0)",
+                          "fontFamily": "IBM Plex Sans",
+                          "fontSize": 12,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "YMIcz",
+                      "name": "Filter Needs data (0)",
+                      "fill": "#00000000",
+                      "cornerRadius": 4,
+                      "padding": [
+                        5,
+                        10
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "cK83W",
+                          "name": "Filter Text Needs data (0)",
+                          "fill": "$ink-secondary",
+                          "content": "Needs data (0)",
+                          "fontFamily": "IBM Plex Sans",
+                          "fontSize": 12,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "uAuRW",
+              "name": "Launches Table",
+              "clip": true,
+              "width": "fill_container",
+              "cornerRadius": 8,
+              "stroke": "$border-hairline",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "s0xT0X",
+                  "name": "LTable Head",
+                  "width": "fill_container",
+                  "fill": "$bg-sunken",
+                  "stroke": "$border-hairline",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 12,
+                  "padding": [
+                    10,
+                    14
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "j11GJ",
+                      "name": "LH ISSUE",
+                      "fill": "$ink-muted",
+                      "textGrowth": "fixed-width",
+                      "width": 88,
+                      "content": "ISSUE",
+                      "fontFamily": "IBM Plex Mono",
+                      "fontSize": 10,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "VfrQQ",
+                      "name": "LH LAUNCH",
+                      "fill": "$ink-muted",
+                      "textGrowth": "fixed-width",
+                      "width": 260,
+                      "content": "LAUNCH",
+                      "fontFamily": "IBM Plex Mono",
+                      "fontSize": 10,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "vhrWo",
+                      "name": "LH VERDICT & DRIFT DIFF",
+                      "fill": "$ink-muted",
+                      "textGrowth": "fixed-width",
+                      "width": 270,
+                      "content": "VERDICT & DRIFT DIFF",
+                      "fontFamily": "IBM Plex Mono",
+                      "fontSize": 10,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "t6zy3",
+                      "name": "LH CONFIDENCE",
+                      "fill": "$ink-muted",
+                      "textGrowth": "fixed-width",
+                      "width": 110,
+                      "content": "CONFIDENCE",
+                      "fontFamily": "IBM Plex Mono",
+                      "fontSize": 10,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "T65Sh",
+                      "name": "LH PINNED POLICIES",
+                      "fill": "$ink-muted",
+                      "textGrowth": "fixed-width",
+                      "width": 220,
+                      "content": "PINNED POLICIES",
+                      "fontFamily": "IBM Plex Mono",
+                      "fontSize": 10,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "SLdzk",
+                      "name": "LH AUDITED",
+                      "fill": "$ink-muted",
+                      "textGrowth": "fixed-width",
+                      "width": 100,
+                      "content": "AUDITED",
+                      "fontFamily": "IBM Plex Mono",
+                      "fontSize": 10,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "izGpq",
+                  "name": "Launch Row DESIGN-1",
+                  "width": "fill_container",
+                  "fill": "$bg-surface",
+                  "gap": 12,
+                  "padding": 14,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "J8Jq2l",
+                      "name": "Issue Key",
+                      "fill": "$brand-cobalt",
+                      "textGrowth": "fixed-width",
+                      "width": 88,
+                      "content": "GROW-1",
+                      "fontFamily": "IBM Plex Mono",
+                      "fontSize": 12,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "aUhCY",
+                      "name": "Issue Title",
+                      "fill": "$ink-primary",
+                      "textGrowth": "fixed-width",
+                      "width": 260,
+                      "content": "Spring Sale launch: landing page, app update and paid campaign",
+                      "lineHeight": 1.35,
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 13,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "i99HM",
+                      "name": "LVerdict Cell",
+                      "width": 270,
+                      "layout": "vertical",
+                      "gap": 4,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "E1xril",
+                          "name": "LVerdict",
+                          "fill": "$state-drifted-bg",
+                          "cornerRadius": 4,
+                          "stroke": "#F5CD47",
+                          "strokeWidth": 1,
+                          "padding": [
+                            3,
+                            8
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "oU3Q6",
+                              "name": "LVerdict Text",
+                              "fill": "$state-drifted",
+                              "content": "DRIFTED",
+                              "fontFamily": "IBM Plex Sans",
+                              "fontSize": 11,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "r7dJf",
+                          "name": "LDiff",
+                          "fill": "$state-drifted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "FIN-02: limit changed from 40 to 30 in Policy v2",
+                          "lineHeight": 1.3,
+                          "fontFamily": "IBM Plex Mono",
+                          "fontSize": 11,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "acgfK",
+                      "name": "Score Cell",
+                      "width": 110,
+                      "layout": "vertical",
+                      "gap": 5,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "f6AMF",
+                          "name": "Score Num",
+                          "fill": "$ink-primary",
+                          "content": "91 / 100",
+                          "fontFamily": "IBM Plex Mono",
+                          "fontSize": 12,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "GHVYV",
+                          "name": "Bar Track",
+                          "width": 88,
+                          "height": 6,
+                          "fill": "$bg-subtle",
+                          "cornerRadius": 3,
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "rectangle",
+                              "cornerRadius": 3,
+                              "id": "Gwl9t",
+                              "x": 0,
+                              "y": 0,
+                              "name": "Bar Fill",
+                              "fill": "$state-drifted-bar",
+                              "width": 80,
+                              "height": 6
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "O6y4VJ",
+                      "name": "Pinned Col",
+                      "fill": "$ink-secondary",
+                      "textGrowth": "fixed-width",
+                      "width": 220,
+                      "content": "Ads Gate v2 · Mobile v2 · Web v2",
+                      "lineHeight": 1.35,
+                      "fontFamily": "IBM Plex Mono",
+                      "fontSize": 11,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "H77hFw",
+                      "name": "Audited Col",
+                      "fill": "$ink-muted",
+                      "textGrowth": "fixed-width",
+                      "width": 100,
+                      "content": "12/21, 10:21 AM",
+                      "fontFamily": "IBM Plex Mono",
+                      "fontSize": 11,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "I0O1ZO",
+          "name": "Connected Policies Section",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 10,
+          "children": [
+            {
+              "type": "text",
+              "id": "g4AmC",
+              "name": "Policies Title",
+              "fill": "$ink-primary",
+              "content": "Connected Confluence policies",
+              "fontFamily": "IBM Plex Sans",
+              "fontSize": 15,
+              "fontWeight": "700"
+            },
+            {
+              "type": "frame",
+              "id": "Qg7F9",
+              "name": "Policies Table",
+              "clip": true,
+              "width": "fill_container",
+              "cornerRadius": 8,
+              "stroke": "$border-hairline",
+              "strokeWidth": 1,
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "l7QpQp",
+                  "name": "PTable Head",
+                  "width": "fill_container",
+                  "fill": "$bg-sunken",
+                  "stroke": "$border-hairline",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 12,
+                  "padding": [
+                    10,
+                    14
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "E9WOE",
+                      "name": "PH CONFLUENCE PAGE",
+                      "fill": "$ink-muted",
+                      "textGrowth": "fixed-width",
+                      "width": 320,
+                      "content": "CONFLUENCE PAGE",
+                      "fontFamily": "IBM Plex Mono",
+                      "fontSize": 10,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "bYUun",
+                      "name": "PH VERSION",
+                      "fill": "$ink-muted",
+                      "textGrowth": "fixed-width",
+                      "width": 72,
+                      "content": "VERSION",
+                      "fontFamily": "IBM Plex Mono",
+                      "fontSize": 10,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "kg7AQ",
+                      "name": "PH RULES",
+                      "fill": "$ink-muted",
+                      "textGrowth": "fixed-width",
+                      "width": 72,
+                      "content": "RULES",
+                      "fontFamily": "IBM Plex Mono",
+                      "fontSize": 10,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "i8R1u6",
+                      "name": "PH LINT",
+                      "fill": "$ink-muted",
+                      "textGrowth": "fixed-width",
+                      "width": 86,
+                      "content": "LINT",
+                      "fontFamily": "IBM Plex Mono",
+                      "fontSize": 10,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "TdxZt",
+                      "name": "PH LATEST RULE CHANGE",
+                      "fill": "$ink-muted",
+                      "textGrowth": "fixed-width",
+                      "width": 340,
+                      "content": "LATEST RULE CHANGE",
+                      "fontFamily": "IBM Plex Mono",
+                      "fontSize": 10,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "RGe7s",
+                      "name": "PH SYNCED",
+                      "fill": "$ink-muted",
+                      "textGrowth": "fixed-width",
+                      "width": 120,
+                      "content": "SYNCED",
+                      "fontFamily": "IBM Plex Mono",
+                      "fontSize": 10,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "u8tXw",
+                  "name": "Policy Row 0",
+                  "width": "fill_container",
+                  "fill": "$bg-surface",
+                  "stroke": "$border-hairline",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 12,
+                  "padding": [
+                    11,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "p22qT",
+                      "name": "PTitle 0",
+                      "fill": "$brand-cobalt",
+                      "textGrowth": "fixed-width",
+                      "width": 320,
+                      "content": "Vera. Policy: Ads, Marketing, Legal & Finance Gate",
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 13,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "dX3iC",
+                      "name": "PVerWrap 0",
+                      "width": 72,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "jFcsc",
+                          "name": "PVer 0",
+                          "fill": "$bg-subtle",
+                          "cornerRadius": 4,
+                          "padding": [
+                            3,
+                            8
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "J5Ucca",
+                              "name": "PVer 0 Text",
+                              "fill": "$ink-primary",
+                              "content": "v2",
+                              "fontFamily": "IBM Plex Sans",
+                              "fontSize": 11,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "h6DV2P",
+                      "name": "PRules 0",
+                      "fill": "$ink-primary",
+                      "textGrowth": "fixed-width",
+                      "width": 72,
+                      "content": "6 rules",
+                      "fontFamily": "IBM Plex Mono",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Z8Wpw",
+                      "name": "PLintWrap 0",
+                      "width": 86,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "tqSFV",
+                          "name": "PLint 0",
+                          "fill": "$state-cleared-bg",
+                          "cornerRadius": 4,
+                          "padding": [
+                            3,
+                            8
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "r4SiCA",
+                              "name": "PLint 0 Text",
+                              "fill": "$state-cleared",
+                              "content": "Valid",
+                              "fontFamily": "IBM Plex Sans",
+                              "fontSize": 11,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "I38w3",
+                      "name": "PDiff 0",
+                      "fill": "$state-drifted",
+                      "textGrowth": "fixed-width",
+                      "width": 340,
+                      "content": "FIN-02: limit changed from 40 to 30 in Policy v2",
+                      "fontFamily": "IBM Plex Mono",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "eYVRM",
+                      "name": "PSync 0",
+                      "fill": "$ink-muted",
+                      "textGrowth": "fixed-width",
+                      "width": 120,
+                      "content": "12/21, 10:24 AM",
+                      "fontFamily": "IBM Plex Mono",
+                      "fontSize": 11,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "xQvD1",
+                  "name": "Policy Row 1",
+                  "width": "fill_container",
+                  "fill": "$bg-surface",
+                  "stroke": "$border-hairline",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "gap": 12,
+                  "padding": [
+                    11,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "vFsfd",
+                      "name": "PTitle 1",
+                      "fill": "$brand-cobalt",
+                      "textGrowth": "fixed-width",
+                      "width": 320,
+                      "content": "Vera. Policy: Mobile App & ASO Release",
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 13,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "zhlG3",
+                      "name": "PVerWrap 1",
+                      "width": 72,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "fiD7H",
+                          "name": "PVer 1",
+                          "fill": "$bg-subtle",
+                          "cornerRadius": 4,
+                          "padding": [
+                            3,
+                            8
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "WKwYB",
+                              "name": "PVer 1 Text",
+                              "fill": "$ink-primary",
+                              "content": "v1",
+                              "fontFamily": "IBM Plex Sans",
+                              "fontSize": 11,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "of768",
+                      "name": "PRules 1",
+                      "fill": "$ink-primary",
+                      "textGrowth": "fixed-width",
+                      "width": 72,
+                      "content": "5 rules",
+                      "fontFamily": "IBM Plex Mono",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "d26GI",
+                      "name": "PLintWrap 1",
+                      "width": 86,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "vYdYI",
+                          "name": "PLint 1",
+                          "fill": "$state-cleared-bg",
+                          "cornerRadius": 4,
+                          "padding": [
+                            3,
+                            8
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "W0ZUYY",
+                              "name": "PLint 1 Text",
+                              "fill": "$state-cleared",
+                              "content": "Valid",
+                              "fontFamily": "IBM Plex Sans",
+                              "fontSize": 11,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "SYeil",
+                      "name": "PDiff 1",
+                      "fill": "$ink-muted",
+                      "textGrowth": "fixed-width",
+                      "width": 340,
+                      "content": "No rule changes recorded",
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "J83Ucg",
+                      "name": "PSync 1",
+                      "fill": "$ink-muted",
+                      "textGrowth": "fixed-width",
+                      "width": 120,
+                      "content": "12/21, 10:20 AM",
+                      "fontFamily": "IBM Plex Mono",
+                      "fontSize": 11,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ubElv",
+                  "name": "Policy Row 2",
+                  "width": "fill_container",
+                  "fill": "$bg-surface",
+                  "gap": 12,
+                  "padding": [
+                    11,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "xh7Xv",
+                      "name": "PTitle 2",
+                      "fill": "$brand-cobalt",
+                      "textGrowth": "fixed-width",
+                      "width": 320,
+                      "content": "Vera. Policy: Web, SEO & GEO Launch",
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 13,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "F29Dp",
+                      "name": "PVerWrap 2",
+                      "width": 72,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "tW3Vk",
+                          "name": "PVer 2",
+                          "fill": "$bg-subtle",
+                          "cornerRadius": 4,
+                          "padding": [
+                            3,
+                            8
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "CGDsD",
+                              "name": "PVer 2 Text",
+                              "fill": "$ink-primary",
+                              "content": "v1",
+                              "fontFamily": "IBM Plex Sans",
+                              "fontSize": 11,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "he2fr",
+                      "name": "PRules 2",
+                      "fill": "$ink-primary",
+                      "textGrowth": "fixed-width",
+                      "width": 72,
+                      "content": "7 rules",
+                      "fontFamily": "IBM Plex Mono",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Ktd5u",
+                      "name": "PLintWrap 2",
+                      "width": 86,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "MLdfh",
+                          "name": "PLint 2",
+                          "fill": "$state-cleared-bg",
+                          "cornerRadius": 4,
+                          "padding": [
+                            3,
+                            8
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "a17gL",
+                              "name": "PLint 2 Text",
+                              "fill": "$state-cleared",
+                              "content": "Valid",
+                              "fontFamily": "IBM Plex Sans",
+                              "fontSize": 11,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "VcTo6",
+                      "name": "PDiff 2",
+                      "fill": "$ink-muted",
+                      "textGrowth": "fixed-width",
+                      "width": 340,
+                      "content": "No rule changes recorded",
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "vUsjN",
+                      "name": "PSync 2",
+                      "fill": "$ink-muted",
+                      "textGrowth": "fixed-width",
+                      "width": 120,
+                      "content": "12/21, 10:20 AM",
+                      "fontFamily": "IBM Plex Mono",
+                      "fontSize": 11,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "AIUGH",
+          "name": "Sample Packs Bar",
+          "width": "fill_container",
+          "fill": "$bg-sunken",
+          "cornerRadius": 8,
+          "stroke": "$border-hairline",
+          "strokeWidth": 1,
+          "gap": 16,
+          "padding": [
+            14,
+            18
+          ],
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "rckex",
+              "name": "Seeder Info",
+              "width": 520,
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "BrapE",
+                  "name": "Seeder Title",
+                  "fill": "$ink-primary",
+                  "content": "Sample policy packs",
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 14,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "qW1yX",
+                  "name": "Seeder Desc",
+                  "fill": "$ink-secondary",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Creates 3 editable Confluence pages labeled vera-policy. Reset restores original values as a new page version.",
+                  "lineHeight": 1.4,
+                  "fontFamily": "IBM Plex Sans",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "XxjCw",
+              "name": "Seeder Controls",
+              "gap": 10,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "M8Yugv",
+                  "name": "Space Dropdown",
+                  "width": 220,
+                  "fill": "$bg-surface",
+                  "cornerRadius": 6,
+                  "stroke": "$border-hairline",
+                  "strokeWidth": 1,
+                  "padding": [
+                    8,
+                    12
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "qOUsx",
+                      "name": "Space Val",
+                      "fill": "$ink-primary",
+                      "content": "Employee Onboarding (EO)",
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "JBHCd",
+                      "name": "Space Caret",
+                      "fill": "$ink-muted",
+                      "content": "▾",
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "slG9j",
+                  "name": "Seed Btn",
+                  "fill": "$brand-cobalt",
+                  "cornerRadius": 6,
+                  "padding": [
+                    8,
+                    14
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "K2QKp",
+                      "name": "Seed Btn Label",
+                      "fill": "#FFFFFF",
+                      "content": "Create sample packs",
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 13,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "z41zyy",
+                  "name": "Reset Btn",
+                  "fill": "$bg-surface",
+                  "cornerRadius": 6,
+                  "stroke": "$border-hairline",
+                  "strokeWidth": 1,
+                  "padding": [
+                    8,
+                    14
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "MoyDk",
+                      "name": "Reset Btn Label",
+                      "fill": "$ink-primary",
+                      "content": "Reset sample values",
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 13,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variables": {
+    "bg-surface": {
+      "type": "color",
+      "value": "#FFFFFF"
+    },
+    "bg-sunken": {
+      "type": "color",
+      "value": "#F7F8F9"
+    },
+    "bg-subtle": {
+      "type": "color",
+      "value": "#F1F2F4"
+    },
+    "border-hairline": {
+      "type": "color",
+      "value": "#DFE1E6"
+    },
+    "ink-primary": {
+      "type": "color",
+      "value": "#172B4D"
+    },
+    "ink-secondary": {
+      "type": "color",
+      "value": "#44546F"
+    },
+    "ink-muted": {
+      "type": "color",
+      "value": "#626F86"
+    },
+    "brand-cobalt": {
+      "type": "color",
+      "value": "#0C66E4"
+    },
+    "brand-cobalt-bg": {
+      "type": "color",
+      "value": "#E9F2FF"
+    },
+    "state-cleared": {
+      "type": "color",
+      "value": "#1F845A"
+    },
+    "state-cleared-bg": {
+      "type": "color",
+      "value": "#DCFFF1"
+    },
+    "state-drifted": {
+      "type": "color",
+      "value": "#974F0C"
+    },
+    "state-drifted-bg": {
+      "type": "color",
+      "value": "#FFF7D6"
+    },
+    "state-drifted-bar": {
+      "type": "color",
+      "value": "#E2B203"
+    },
+    "state-blocked": {
+      "type": "color",
+      "value": "#AE2E24"
+    },
+    "state-blocked-bg": {
+      "type": "color",
+      "value": "#FFECEB"
+    }
+  },
+  "fileToken": "d997c0bb-f37a-4d6c-9914-1d43d6107492"
+}

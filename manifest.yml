@@ -1,11 +1,10 @@
 modules:
-  # Main Launch Gate panel on every Jira issue.
+  # Main Launch Gate panel on every Jira issue (Custom UI designed in vera.pen, zero external egress).
   jira:issuePanel:
     - key: vera-issue-panel
       resource: panel
       resolver:
         function: resolver
-      render: native
       title: Vera. Launch Gate
       icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
   # Always-visible verdict badge in the issue sidebar.
@@ -24,13 +23,12 @@ modules:
           type: default
       dynamicProperties:
         function: context-status
-  # Vera. Console: tracked launches, policy health, sample seeder.
+  # Vera. Console: tracked launches, policy health, sample seeder (Custom UI designed in vera.pen).
   jira:globalPage:
     - key: vera-console
       resource: console
       resolver:
         function: resolver
-      render: native
       title: Vera. Console
   # Confluence Policy Impact byline: shows Jira launches pinned to a policy page before/after edits.
   confluence:contentBylineItem:
@@ -164,11 +162,11 @@ modules:
       handler: index.createFixSubtasks
 resources:
   - key: panel
-    path: src/frontend/panel.jsx
+    path: static/panel/build
   - key: context
     path: src/frontend/context.jsx
   - key: console
-    path: src/frontend/console.jsx
+    path: static/console/build
   - key: byline
     path: src/frontend/byline.jsx
 permissions:

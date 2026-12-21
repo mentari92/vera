@@ -10,8 +10,8 @@ Vera. flags conflicts against your Confluence policies. It does not certify lega
 | --- | --- |
 | Source code | https://github.com/mentari92/vera |
 | Forge installation link | [Install Vera. on your Atlassian site](https://developer.atlassian.com/console/install/31754d75-a777-4307-be2b-7287bea19719?signature=AYABeMxIQWK1lUi67hpep9IhQTsAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB3bNq%2FZ4uOSjgnBT7nraMxAAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDJKpCtnOWuu49Zr1ogIBEIA7ZHuPwjLm%2BqP9V8R7fev0ilYiZLtxKIjtzskC5UCaDQN6znEbzLsxejL53qwaGI4AaziYXfXYky7E6AcAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgEsKzkrOGk6DvUKLjzDjR4YAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMxPPDUULm%2BSw9AsdxAgEQgDu5FtDbW%2BSnSLcpsIWk0B%2BACms4RgFSwPN9vtvnt7%2FbZF4kklAFpJOdB2g%2F%2BQYDZEs%2BdHxueVBhmHsz%2BAAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAYL7PqnGKuArS8iIcuS%2FuycAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAw6BcCl1557ji7xnbECARCAOzowPlf5eX9FsgJkRFYbhAmxSK87aGkKzJCrUL%2FL%2F3s0WE2Q%2FaZFM3lhCm7YlblR8dUo5lwlPq9i5rvFAgAAAAAMAAAQAAAAAAAAAAAAAAAAAFTzz6BOnf1kNnUrOXreaKf%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJAXUKVtuTJytgc4ZFi2ttOXDQvU%2Ftl2ll7Pzsmru1GLk1yEUdPNqBlVfnc9%2BqJUjqUFjeuvKNKZKS2l%2B1OtGl8aQ4%3D&product=jira&product=confluence) (Jira required, Confluence optional) |
-| Demo video | https://youtu.be/TH4oCBlybps |
-| Production version | 2.7.0 (Forge production environment, eligible for Runs on Atlassian) |
+| Demo video | https://youtu.be/7mQgvqx4fck |
+| Production version | 2.9.0 (Forge production environment, eligible for Runs on Atlassian) |
 | Live demo site | https://vera-launch.atlassian.net (project `GROW`, issue `GROW-1`) |
 
 ## Screenshots
@@ -80,7 +80,8 @@ Runs on Atlassian: no external egress (`permissions.external` is omitted), no re
 | `src/resolvers/index.js` | UI Kit resolvers |
 | `src/events.js` | Confluence trigger and drift queue consumer |
 | `src/actions.js` | Rovo actions |
-| `src/frontend/` | UI Kit surfaces: `panel.jsx`, `context.jsx`, `console.jsx`, `byline.jsx` |
+| `static/` | Zero-egress Forge Custom UI bundles (`panel/`, `console/`, shared design tokens `vera.css`), built locally via `npm run build:ui` from `vera.pen` |
+| `src/frontend/` | Native UI Kit surfaces (`context.jsx` issue lozenge, `byline.jsx` Confluence Policy Impact) + UI Kit reference views |
 
 ## Policy table format
 
@@ -97,6 +98,7 @@ Requirements: Node 22 or later and `@forge/cli@14.2.0` (pinned; see `docs/ARCHIT
 
 ```sh
 npm install
+npm run build:ui              # bundle zero-egress Forge Custom UI (panel + console)
 npm test                      # node --test, 48 tests
 forge lint
 forge deploy --non-interactive -e development
