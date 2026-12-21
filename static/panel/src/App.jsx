@@ -5,17 +5,23 @@ import { FACT_GROUPS } from '../../../src/engine/fact-catalog.js';
 import '../../shared/vera.css';
 
 const VERDICT_META = {
-  CLEARED: { label: 'Cleared', cls: 'cleared', arc: '#1f845a' },
-  DRIFTED: { label: 'Drifted', cls: 'drifted', arc: '#e2b203' },
-  BLOCKED: { label: 'Blocked', cls: 'blocked', arc: '#ae2e24' },
-  NEEDS_DATA: { label: 'Needs data', cls: 'neutral', arc: '#626f86' },
-  NOT_AUDITED: { label: 'Not audited', cls: 'neutral', arc: '#c1c7d0' }
+  CLEARED: { label: 'Cleared', obsLabel: 'LAUNCH CLEARED', cls: 'cleared', arc: '#10b981', dot: '#10b981' },
+  DRIFTED: { label: 'Drifted', obsLabel: 'POLICY DRIFTED', cls: 'drifted', arc: '#f59e0b', dot: '#f59e0b' },
+  BLOCKED: { label: 'Blocked', obsLabel: 'LAUNCH BLOCKED', cls: 'blocked', arc: '#ef4444', dot: '#ef4444' },
+  NEEDS_DATA: { label: 'Needs data', obsLabel: 'NEEDS DATA', cls: 'neutral', arc: '#71717a', dot: '#a1a1aa' },
+  NOT_AUDITED: { label: 'Not audited', obsLabel: 'NOT AUDITED', cls: 'neutral', arc: '#52525b', dot: '#71717a' }
 };
 
 const SEV_CLASS = { Blocker: 'blocked', High: 'drifted', Medium: 'info', Low: 'neutral' };
 
 const shortTitle = (title) => String(title || '').replace(/^Vera\. Policy: /, '');
-const packName = (title) => shortTitle(title).split(/[\s,]/)[0];
+const shortPackLabel = (title) => {
+  const s = shortTitle(title);
+  if (/web|seo/i.test(s)) return 'Web & SEO';
+  if (/mobile|aso/i.test(s)) return 'Mobile & ASO';
+  if (/ads|finance|legal|marketing/i.test(s)) return 'Ads & Finance';
+  return s.split(/[\s,]/)[0] || 'Policy';
+};
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 const formatTime = (iso) => {
   if (!iso) return 'never';
@@ -29,21 +35,21 @@ const openLink = (url) => (e) => {
 
 const ConfidenceRing = ({ score, verdict }) => {
   const pct = typeof score === 'number' ? Math.max(0, Math.min(100, score)) : 0;
-  const r = 24;
+  const r = 29;
   const circ = 2 * Math.PI * r;
   const dash = (pct / 100) * circ;
   const meta = VERDICT_META[verdict || 'NOT_AUDITED'] || VERDICT_META.NOT_AUDITED;
   return (
     <div className="vera-ring-wrap" aria-label={`Launch Confidence ${typeof score === 'number' ? `${score} out of 100` : 'not audited'}`}>
-      <svg viewBox="0 0 60 60">
-        <circle cx="30" cy="30" r={r} fill="none" stroke="#e4e6ea" strokeWidth="5.5" />
+      <svg viewBox="0 0 72 72">
+        <circle cx="36" cy="36" r={r} fill="none" stroke="#27272a" strokeWidth="6" />
         <circle
-          cx="30"
-          cy="30"
+          cx="36"
+          cy="36"
           r={r}
           fill="none"
           stroke={meta.arc}
-          strokeWidth="5.5"
+          strokeWidth="6"
           strokeLinecap="round"
           strokeDasharray={`${dash} ${circ}`}
         />
@@ -62,10 +68,45 @@ const parseDiffVisual = (d) => {
   return { ruleId: m[1], action: m[2], oldVal: m[3], newVal: m[4], policyRef: m[5] || '' };
 };
 
+const extractNumber = (val) => {
+  if (typeof val === 'number' && Number.isFinite(val)) return val;
+  const m = String(val || '').match(/-?\d+(?:\.\d+)?/);
+  return m ? Number(m[0]) : null;
+};
+
+const buildNumericRuler = (parsed, finding) => {
+  if (!parsed) return null;
+  const oldNum = extractNumber(parsed.oldVal);
+  const newNum = extractNumber(parsed.newVal);
+  if (oldNum === null || newNum === null || oldNum <= 0 || newNum <= 0) return null;
+  let ticketNum = null;
+  if (finding && finding.actual !== undefined && finding.actual !== null) {
+    ticketNum = extractNumber(finding.actual);
+  }
+  if (ticketNum === null && finding && finding.message) {
+    const tm = String(finding.message).match(/Ticket:\s*(-?\d+(?:\.\d+)?)/i);
+    if (tm) ticketNum = Number(tm[1]);
+  }
+  if (ticketNum === null) return null;
+  const isPct = finding && /pct|percent|discount/i.test(String(finding.field || ''));
+  const unit = isPct ? '%' : '';
+  const maxVal = Math.max(oldNum, newNum, ticketNum);
+  const scaleMax = Math.max(10, Math.ceil((maxVal * 1.45) / 10) * 10);
+  const safeEnd = Math.min(newNum, ticketNum);
+  const breachEnd = Math.max(newNum, ticketNum);
+  const safePct = Math.max(0, Math.min(100, (safeEnd / scaleMax) * 100));
+  const breachPct = Math.max(0, Math.min(100 - safePct, ((breachEnd - safeEnd) / scaleMax) * 100));
+  const oldZonePct = oldNum > breachEnd
+    ? Math.max(0, Math.min(100 - safePct - breachPct, ((oldNum - breachEnd) / scaleMax) * 100))
+    : 0;
+  const delta = Math.round((ticketNum - newNum) * 100) / 100;
+  return { oldNum, newNum, ticketNum, unit, scaleMax, safePct, breachPct, oldZonePct, delta };
+};
+
 const FindingStatusPill = ({ finding }) => {
-  if (finding.status === 'PASS') return <span className="vera-pill cleared">Pass</span>;
+  if (finding.status === 'PASS') return <span className="vera-pill cleared"><span className="vera-pill-dot" />Pass</span>;
   if (finding.status === 'NOT_ASSESSED') return <span className="vera-pill neutral">Not assessed</span>;
-  return <span className={`vera-pill ${finding.blocking ? 'blocked' : 'info'}`}>{finding.blocking ? 'Conflict' : 'Advisory'}</span>;
+  return <span className={`vera-pill ${finding.blocking ? 'conflict' : 'info'}`}>{finding.blocking ? 'Conflict' : 'Advisory'}</span>;
 };
 
 const FindingsTable = ({ findings }) => (
@@ -73,10 +114,10 @@ const FindingsTable = ({ findings }) => (
     <table className="vera-table">
       <thead>
         <tr>
-          <th style={{ width: 112 }}>Severity</th>
+          <th style={{ width: 114 }}>Severity</th>
           <th>Rule &amp; Evidence</th>
-          <th style={{ width: 220 }}>Source Policy</th>
-          <th style={{ width: 92 }}>Owner</th>
+          <th style={{ width: 230 }}>Source Policy</th>
+          <th style={{ width: 96 }}>Owner</th>
         </tr>
       </thead>
       <tbody>
@@ -84,7 +125,10 @@ const FindingsTable = ({ findings }) => (
           <tr key={f.ruleId}>
             <td>
               <div className="vera-sev-stack">
-                <span className={`vera-pill ${SEV_CLASS[f.severity] || 'neutral'}`}>{f.severity}</span>
+                <span className={`vera-pill ${SEV_CLASS[f.severity] || 'neutral'}`}>
+                  {f.severity === 'Blocker' ? <span className="vera-pill-dot" /> : null}
+                  {f.severity}
+                </span>
                 <FindingStatusPill finding={f} />
               </div>
             </td>
@@ -96,12 +140,12 @@ const FindingsTable = ({ findings }) => (
               <div className="vera-rule-msg">{f.message}</div>
             </td>
             <td>
-              <a href={f.versionUrl || '#'} onClick={openLink(f.versionUrl)}>
+              <a href={f.versionUrl || '#'} onClick={openLink(f.versionUrl)} style={{ fontWeight: 600 }}>
                 {`${shortTitle(f.pageTitle)} v${f.pageVersion}`}
               </a>
-              {f.rowSha256 ? <span className="vera-hash-tag">{`sha256: ${String(f.rowSha256).slice(0, 10)}`}</span> : null}
+              {f.rowSha256 ? <span className="vera-hash-tag">{`row sha256: ${String(f.rowSha256).slice(0, 10)}`}</span> : null}
             </td>
-            <td style={{ fontWeight: 500 }}>{f.owner || 'Unassigned'}</td>
+            <td><span className="vera-owner-pill">{f.owner || 'Unassigned'}</span></td>
           </tr>
         ))}
       </tbody>
@@ -244,12 +288,18 @@ const PanelApp = () => {
             <div className="vera-callout-body">{notice.text}</div>
           </div>
         )}
-        <div className="vera-callout info">
-          <div className="vera-callout-title">Setup status: Jira Connected · Confluence Connected · 0 Policies</div>
-          <div className="vera-callout-body">
-            Vera. turns Confluence policy tables into a launch gate. No page labeled vera-policy exists yet. Load the sample workspace to create 3 editable policy pages in your first Confluence space and fill this issue with demo launch facts.
-          </div>
-          <div style={{ marginTop: 4 }}>
+        <div className="vera-obs-deck">
+          <div className="vera-obs-top">
+            <div className="vera-obs-meta">
+              <div className="vera-obs-pills">
+                <span className="vera-obs-pill cleared"><span className="vera-pill-dot" style={{ background: '#10b981' }} />RUNS ON ATLASSIAN</span>
+                <span className="vera-obs-pill">0 POLICIES CONNECTED</span>
+              </div>
+              <div className="vera-obs-title">Connect Confluence policy tables to activate Vera.</div>
+              <div className="vera-obs-sub">
+                No page labeled vera-policy exists yet. Load the sample workspace to create 3 editable Confluence policy packs and audit demo facts.
+              </div>
+            </div>
             <button
               type="button"
               className="vera-btn primary"
@@ -260,7 +310,7 @@ const PanelApp = () => {
                 text: `${r.pages.length} policy pages in space "${r.space.name}" (${r.pages.map((p) => p.action).join(', ')}). Demo facts saved and audited.`
               }))}
             >
-              {busy === 'loadSampleWorkspace' ? 'Loading workspace...' : 'Load Sample Workspace (3 Policy Packs + Demo Facts)'}
+              {busy === 'loadSampleWorkspace' ? 'Loading workspace...' : 'Load Sample Workspace'}
             </button>
           </div>
         </div>
@@ -279,7 +329,32 @@ const PanelApp = () => {
   const conflicts = findings.filter((f) => f.status === 'FAIL');
   const pendingFixes = conflicts.filter((f) => !(clearance.fixTasks || {})[f.ruleId]);
   const versions = clearance ? clearance.policies || [] : [];
-  const driftedPageIds = new Set((clearance && clearance.driftDiffs ? clearance.driftDiffs : []).map((d) => d.pageId).filter(Boolean));
+  const driftDiffs = (clearance && clearance.driftDiffs) || [];
+  const driftedPageIds = new Set(driftDiffs.map((d) => d.pageId).filter(Boolean));
+
+  // Build deduplicated domain pack coverage strip (by label, prioritizing drifted/higher version)
+  const packMap = new Map();
+  versions.forEach((p) => {
+    const label = shortPackLabel(p.title);
+    const packFindings = findings.filter((f) => f.pageId === p.pageId);
+    const passCount = packFindings.filter((f) => f.status === 'PASS').length;
+    const failCount = packFindings.filter((f) => f.status === 'FAIL').length;
+    const totalCount = packFindings.length;
+    const isDrifted = driftedPageIds.has(p.pageId);
+    const existing = packMap.get(label);
+    if (!existing || isDrifted || (p.version || 0) > (existing.version || 0)) {
+      packMap.set(label, {
+        pageId: p.pageId,
+        label,
+        version: p.version,
+        passCount,
+        failCount,
+        totalCount,
+        isDrifted
+      });
+    }
+  });
+  const domainPacks = Array.from(packMap.values());
 
   const saveFacts = () =>
     run('saveFacts', { values: draft, packs: draftPacks }, (r) => ({
@@ -295,48 +370,87 @@ const PanelApp = () => {
   };
   const packSelected = (pageId) => !draftPacks || draftPacks.includes(pageId);
 
-  const summaryBits = clearance
-    ? [
-        `Launch Confidence ${clearance.score}/100`,
-        conflicts.length > 0 ? plural(conflicts.length, 'conflict') : '0 conflicts',
-        plural(passing.length, 'passing rule')
-      ].join(' · ')
-    : `${policies.length} Confluence policy pages connected`;
+  const primaryDrift = driftDiffs[0] || null;
+  const primaryFinding = primaryDrift ? findings.find((f) => f.ruleId === primaryDrift.ruleId) : null;
+  const primaryParsed = primaryDrift ? parseDiffVisual(primaryDrift) : null;
+  const primaryRuler = buildNumericRuler(primaryParsed, primaryFinding);
 
   return (
     <div className="vera-root">
-      {/* 1. Gate Header Card */}
-      <div className="vera-gate-hero">
-        <div className="vera-gate-left">
-          <ConfidenceRing score={clearance ? clearance.score : null} verdict={verdict} />
-          <div className="vera-gate-meta">
-            <div className="vera-gate-headline">
-              <span className={`vera-pill ${vMeta.cls}`}>{vMeta.label}</span>
-              <span>{summaryBits}</span>
-            </div>
-            {versions.length > 0 && (
-              <div className="vera-gate-chips">
-                {versions.map((p) => (
-                  <span key={p.pageId} className={`vera-chip ${driftedPageIds.has(p.pageId) ? 'drifted' : ''}`}>
-                    {`${packName(p.title)} policy v${p.version}`}
+      {/* 1. Pure Obsidian Telemetry Header */}
+      <div className="vera-obs-deck">
+        <div className="vera-obs-top">
+          <div className="vera-obs-hero-left">
+            <ConfidenceRing score={clearance ? clearance.score : null} verdict={verdict} />
+            <div className="vera-obs-meta">
+              <div className="vera-obs-pills">
+                <span className={`vera-obs-pill ${vMeta.cls}`}>
+                  <span className="vera-pill-dot" style={{ background: vMeta.dot }} />
+                  {vMeta.obsLabel}
+                </span>
+                <span className="vera-obs-pill cleared">
+                  <span className="vera-pill-dot" style={{ background: '#10b981' }} />
+                  RUNS ON ATLASSIAN
+                </span>
+                {verdict === 'DRIFTED' && primaryDrift && primaryDrift.newVersion ? (
+                  <span className="vera-obs-pill">
+                    {`PINNED v${Math.max(1, primaryDrift.newVersion - 1)} -> v${primaryDrift.newVersion}`}
                   </span>
-                ))}
+                ) : null}
               </div>
-            )}
+              <div className="vera-obs-headline-row">
+                <span className="vera-obs-title">
+                  {clearance ? `Launch Confidence ${clearance.score}/100` : 'Vera. Launch Gate'}
+                </span>
+                <span className="vera-obs-sub">
+                  {clearance
+                    ? `${conflicts.length > 0 ? plural(conflicts.length, 'blocker conflict') : '0 conflicts'} · ${passing.length} of ${findings.length} rules passing`
+                    : `${policies.length} Confluence policy pages connected`}
+                </span>
+              </div>
+            </div>
           </div>
+          <button
+            type="button"
+            className="vera-btn primary"
+            disabled={Boolean(busy)}
+            onClick={() => run('runAudit', {}, (r) => ({
+              cls: r.clearance.verdict === 'CLEARED' ? 'success' : 'drifted',
+              title: `Audit complete: ${r.clearance.verdict}`,
+              text: `${plural(r.clearance.counts.conflicts, 'conflict')}, ${r.clearance.counts.notAssessed} not assessed, ${r.clearance.counts.passed} passed.`
+            }))}
+          >
+            {busy === 'runAudit' ? 'Auditing...' : (clearance ? 'Re-audit now' : 'Run Audit')}
+          </button>
         </div>
-        <button
-          type="button"
-          className="vera-btn primary"
-          disabled={Boolean(busy)}
-          onClick={() => run('runAudit', {}, (r) => ({
-            cls: r.clearance.verdict === 'CLEARED' ? 'success' : 'drifted',
-            title: `Audit complete: ${r.clearance.verdict}`,
-            text: `${plural(r.clearance.counts.conflicts, 'conflict')}, ${r.clearance.counts.notAssessed} not assessed, ${r.clearance.counts.passed} passed.`
-          }))}
-        >
-          {busy === 'runAudit' ? 'Auditing...' : (clearance ? 'Re-audit' : 'Run Audit')}
-        </button>
+
+        {domainPacks.length > 0 && (
+          <>
+            <div className="vera-obs-divider" />
+            <div className="vera-pack-grid">
+              {domainPacks.map((pk) => {
+                const hasFail = pk.failCount > 0;
+                const dotColor = pk.isDrifted ? '#f59e0b' : (hasFail ? '#ef4444' : '#10b981');
+                const statCls = pk.isDrifted ? 'warn' : (hasFail ? 'bad' : 'ok');
+                const statText = pk.totalCount > 0
+                  ? (hasFail ? `${pk.passCount}/${pk.totalCount} · ${plural(pk.failCount, 'breach')}` : `${pk.passCount}/${pk.totalCount} passing`)
+                  : 'synced';
+                return (
+                  <div key={pk.pageId} className={`vera-pack-pill ${pk.isDrifted ? 'drifted' : ''}`}>
+                    <div className="vera-pack-left">
+                      <span className="vera-pill-dot" style={{ background: dotColor }} />
+                      <span className="vera-pack-name">{pk.label}</span>
+                    </div>
+                    <div className="vera-pack-right">
+                      <span className={`vera-pack-stat ${statCls}`}>{statText}</span>
+                      <span className="vera-pack-ver">{`v${pk.version}`}</span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </>
+        )}
       </div>
 
       {notice && (
@@ -346,44 +460,110 @@ const PanelApp = () => {
         </div>
       )}
 
-      {/* 2. Policy Drift Banner */}
+      {/* 2. Data-Driven Policy Drift & Visual Threshold Breach Card */}
       {verdict === 'DRIFTED' && (
-        <div className="vera-callout drifted">
-          <div className="vera-callout-head">
-            <span className="vera-callout-title">Policy Drift: this launch was cleared against rules that have changed</span>
-            {clearance.driftDiffs && clearance.driftDiffs[0] && clearance.driftDiffs[0].pageUrl ? (
+        <div className="vera-breach-card">
+          <div className="vera-breach-head">
+            <div className="vera-breach-head-l">
+              {primaryDrift ? <span className="vera-rule-badge-dark">{primaryDrift.ruleId}</span> : null}
+              <span className="vera-breach-headline">
+                {primaryFinding && primaryDrift && primaryDrift.newVersion
+                  ? `${primaryFinding.field} · Cleared under Policy v${Math.max(1, primaryDrift.newVersion - 1)}, breached by Policy v${primaryDrift.newVersion}`
+                  : 'Policy Drift: this launch was cleared against rules that have changed'}
+              </span>
+            </div>
+            {primaryDrift && primaryDrift.pageUrl ? (
               <a
-                href={clearance.driftDiffs[0].pageUrl}
-                onClick={openLink(clearance.driftDiffs[0].pageUrl)}
+                href={primaryDrift.pageUrl}
+                onClick={openLink(primaryDrift.pageUrl)}
                 style={{ fontSize: 12, fontWeight: 600 }}
               >
-                Open Confluence policy
+                {`Open Confluence Policy${primaryDrift.newVersion ? ` v${primaryDrift.newVersion}` : ''} ↗`}
               </a>
             ) : null}
           </div>
-          {(clearance.driftDiffs || []).map((d) => {
-            const parsed = parseDiffVisual(d);
-            if (!parsed) {
+
+          {primaryRuler ? (
+            <div className="vera-ruler-box">
+              <div className="vera-ruler-top">
+                <span className="vera-ruler-label">
+                  {`POLICY THRESHOLD SCALE (0${primaryRuler.unit} TO ${primaryRuler.scaleMax}${primaryRuler.unit})`}
+                </span>
+                {primaryRuler.delta > 0 ? (
+                  <span className="vera-pill blocked">
+                    {`+${primaryRuler.delta}${primaryRuler.unit} OVER NEW LIMIT`}
+                  </span>
+                ) : null}
+              </div>
+              <div className="vera-ruler-track" role="img" aria-label={`Policy cap lowered from ${primaryRuler.oldNum} to ${primaryRuler.newNum}; ticket value is ${primaryRuler.ticketNum}`}>
+                <div className="vera-ruler-seg safe" style={{ width: `${primaryRuler.safePct}%` }} />
+                {primaryRuler.breachPct > 0 ? (
+                  <div className="vera-ruler-seg breach" style={{ width: `${primaryRuler.breachPct}%` }} />
+                ) : null}
+                {primaryRuler.oldZonePct > 0 ? (
+                  <div className="vera-ruler-seg oldcap" style={{ width: `${primaryRuler.oldZonePct}%` }} />
+                ) : null}
+              </div>
+              <div className="vera-ruler-legend">
+                <div className="vera-ruler-badges">
+                  <span className="vera-pill blocked">
+                    <span className="vera-pill-dot" />
+                    {`NEW CAP${primaryDrift.newVersion ? ` v${primaryDrift.newVersion}` : ''}: max ${primaryRuler.newNum}${primaryRuler.unit}`}
+                  </span>
+                  <span className="vera-ticket-solid">
+                    {`THIS TICKET: ${primaryRuler.ticketNum}${primaryRuler.unit}`}
+                  </span>
+                  <span className="vera-oldcap-badge">
+                    {`OLD CAP${primaryDrift.newVersion ? ` v${Math.max(1, primaryDrift.newVersion - 1)}` : ''}: ${primaryRuler.oldNum}${primaryRuler.unit}`}
+                  </span>
+                </div>
+                <span className="vera-mono" style={{ fontSize: 10.5, color: 'var(--ink-muted)' }}>
+                  {`Cleared ${formatTime(clearance.clearedAt)}`}
+                </span>
+              </div>
+            </div>
+          ) : (
+            driftDiffs.map((d) => {
+              const parsed = parseDiffVisual(d);
+              if (!parsed) {
+                return (
+                  <div key={`${d.ruleId}-${d.type}`} className="vera-diff-row">
+                    <span className="vera-rule-badge-dark">{d.ruleId}</span>
+                    <span style={{ fontWeight: 600, fontSize: 12 }}>{d.summary}</span>
+                  </div>
+                );
+              }
               return (
                 <div key={`${d.ruleId}-${d.type}`} className="vera-diff-row">
-                  <span className="vera-diff-rule">{d.ruleId}</span>
-                  <span style={{ fontWeight: 600, fontSize: 12 }}>{d.summary}</span>
+                  <span className="vera-rule-badge-dark">{parsed.ruleId}</span>
+                  <span style={{ fontSize: 12, color: 'var(--ink-secondary)' }}>{parsed.action}</span>
+                  <span className="vera-diff-old">{parsed.oldVal}</span>
+                  <span style={{ fontWeight: 700, color: 'var(--state-drifted)' }}>to</span>
+                  <span className="vera-diff-new">{parsed.newVal}</span>
+                  {parsed.policyRef ? <span className="vera-mono" style={{ fontSize: 11, color: 'var(--ink-secondary)' }}>{`in ${parsed.policyRef}`}</span> : null}
                 </div>
               );
-            }
-            return (
-              <div key={`${d.ruleId}-${d.type}`} className="vera-diff-row">
-                <span className="vera-diff-rule">{parsed.ruleId}</span>
-                <span style={{ fontSize: 12, color: 'var(--ink-secondary)' }}>{parsed.action}</span>
-                <span className="vera-diff-old">{parsed.oldVal}</span>
-                <span style={{ fontWeight: 700, color: 'var(--state-drifted)' }}>to</span>
-                <span className="vera-diff-new">{parsed.newVal}</span>
-                {parsed.policyRef ? <span className="vera-mono" style={{ fontSize: 11, color: 'var(--ink-secondary)' }}>{`in ${parsed.policyRef}`}</span> : null}
-              </div>
-            );
-          })}
-          <div className="vera-callout-body">
-            {`Cleared on ${formatTime(clearance.clearedAt)}. Re-audit after fixing the launch, or update the facts if the new rule is already met.`}
+            })
+          )}
+
+          <div className="vera-prov-row">
+            <div className="vera-prov-chain">
+              <span style={{ fontWeight: 700 }}>PROVENANCE:</span>
+              <span className="vera-prov-node amber">
+                {`Confluence${primaryDrift && primaryDrift.newVersion ? ` v${primaryDrift.newVersion}` : ''}`}
+              </span>
+              <span>-&gt;</span>
+              <span className="vera-prov-node">
+                {primaryFinding && primaryFinding.rowSha256
+                  ? `sha256:${String(primaryFinding.rowSha256).slice(0, 8)}`
+                  : 'sha256:pinned'}
+              </span>
+              <span>-&gt;</span>
+              <span className="vera-prov-node">
+                {`Jira ${state.issueKey}${primaryDrift && primaryDrift.newVersion ? ` (pinned v${Math.max(1, primaryDrift.newVersion - 1)})` : ''}`}
+              </span>
+            </div>
+            <span>Async Forge queue · 0 external egress</span>
           </div>
         </div>
       )}
@@ -418,7 +598,7 @@ const PanelApp = () => {
         </div>
       )}
 
-      {/* 3. Findings */}
+      {/* 3. Findings Ledger */}
       {clearance && open.length > 0 && <FindingsTable findings={open} />}
       {clearance && open.length === 0 && (
         <div className="vera-callout success">
@@ -471,6 +651,7 @@ const PanelApp = () => {
                     prompt: `Explain the launch gate result for ${state.issueKey} and cite the Confluence policy versions.`
                   })}
                 >
+                  <span className="vera-rovo-dot" />
                   Ask Vera in Rovo
                 </button>
               )}
