@@ -136,7 +136,7 @@ const App = () => {
       {summary.cleared > 0 && (
         <SectionMessage appearance="information" title="Edit blast radius">
           <Text>
-            {`${plural(summary.cleared, 'cleared Jira launch')} depend on this policy. Editing a rule limit or severity will automatically flip affected clearances to DRIFTED.`}
+            {`${plural(summary.cleared, 'cleared Jira launch')} ${summary.cleared === 1 ? 'depends' : 'depend'} on this policy. Editing a rule limit or severity will automatically flip affected clearances to DRIFTED.`}
           </Text>
         </SectionMessage>
       )}
@@ -206,9 +206,9 @@ const App = () => {
                 },
                 {
                   key: 'pinned',
-                  content: <Text>{l.pinnedVersion ? `v${l.pinnedVersion}${l.pinnedRuleCount ? ` (${plural(l.pinnedRuleCount, 'rule')})` : ''}` : 'Unpinned'}</Text>
+                  content: <Text>{l.pinnedVersion ? `v${l.pinnedVersion}` : 'Unpinned'}</Text>
                 },
-                { key: 'score', content: <Text>{`${l.score}/100`}</Text> }
+                { key: 'score', content: <Text>{String(l.score)}</Text> }
               ]
             }))}
           />
