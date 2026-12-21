@@ -31,7 +31,7 @@ From the issue panel a user can:
 - post an audit receipt comment that lists page versions and rule hashes
 - edit launch facts and choose which policy packs apply
 
-The issue sidebar shows the verdict as a lozenge without opening anything. The Vera. Console lists tracked launches by verdict and the health of every policy page, including lint warnings for rows that could not be compiled. The verdict is also an indexed entity property, so `veraState = "DRIFTED"` works in JQL.
+The issue sidebar shows the verdict as a lozenge without opening anything. The Vera. Console lists tracked launches by verdict and the health of every policy page, including lint warnings for rows that could not be compiled. On the Confluence side, the **Vera. Policy Impact** byline item sits directly under every policy page title so Finance, Legal and SEO owners see the exact blast radius (every Jira launch pinned to that policy version) before and after editing a rule. The verdict is also an indexed entity property, so `veraState = "DRIFTED"` works in JQL.
 
 Three editable policy packs come with the app: Web, SEO & GEO Launch; Mobile App & ASO Release; and Ads, Marketing, Legal & Finance Gate. On an empty site, one click creates them as real Confluence pages and fills the issue with demo facts.
 
@@ -43,11 +43,11 @@ Vera. flags conflicts against your Confluence policies. It does not certify lega
 
 ## How we built it
 
-Vera. is a single Forge app: Jira required, Confluence optional through `app.compatibility`. It uses UI Kit (`@forge/react`) for the issue panel, the issue context and the global page; Forge KVS for compiled policies and clearances; Forge async events for drift re-audits; and `rovo:agent` with `action` modules for the agent.
+Vera. is a single Forge app: Jira required, Confluence optional through `app.compatibility`. It uses UI Kit (`@forge/react`) for the Jira issue panel, the issue context, the global page and the Confluence Policy Impact byline item (`confluence:contentBylineItem`); Forge KVS for compiled policies and clearances; Forge async events for drift re-audits; and `rovo:agent` with `action` modules for the agent.
 
 Before writing features we ran a go or no go check. We deployed a minimal app to a fresh site and called Confluence from a function in the Jira app. Before the Confluence half was installed, calls returned 403 "The app is not installed on this instance". After `forge install --product confluence`, the same calls returned 200. That confirmed the direct path. We still kept a fallback: every compiled policy is stored in KVS, so if Confluence is unreachable the audit runs on the cached copy and the panel says so.
 
-The engine is plain JavaScript with no side effects. The ADF compiler, the evaluator and the drift detector are covered by 47 `node --test` tests, including an in-memory fake of Confluence, Jira, KVS and the queue that runs the real trigger, consumer and Rovo action code end to end.
+The engine is plain JavaScript with no side effects. The ADF compiler, the evaluator and the drift detector are covered by 48 `node --test` tests, including an in-memory fake of Confluence, Jira, KVS and the queue that runs the real trigger, consumer, Confluence Policy Impact byline and Rovo action code end to end.
 
 The app has no external egress and no remote back end, and Forge reports it as eligible for Runs on Atlassian.
 
@@ -73,7 +73,7 @@ Policy text and launch work have different lifecycles. Storing the relation betw
 
 - Per project default packs, so a mobile project only applies the mobile pack
 - Conditional rules (for example, a substantiation link only when a claim term appears)
-- A Confluence macro that shows which launches depend on each rule row
+- Automated Slack and email alerts when a policy edit flips a launch to `DRIFTED`
 
 ## Built with
 

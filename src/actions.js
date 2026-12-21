@@ -12,10 +12,17 @@ import { getIssue } from './services/jira.js';
 const ISSUE_KEY = /^[A-Z][A-Z0-9_]+-\d+$/;
 
 /** Uses the explicit input, or falls back to the Jira issue Rovo is opened on. */
-function resolveIssueKey(payload) {
+function resolveIssueKey(payload, context) {
   const fromInput = payload && payload.issueKey ? String(payload.issueKey).trim().toUpperCase() : '';
-  const fromContext = payload && payload.context && payload.context.jira && payload.context.jira.issueKey;
-  const key = fromInput || fromContext || '';
+  const fromPayloadCtx =
+    (payload && payload.context && payload.context.jira && payload.context.jira.issueKey) ||
+    (payload && payload.context && payload.context.extension && payload.context.extension.issue && payload.context.extension.issue.key) ||
+    '';
+  const fromArgCtx =
+    (context && context.jira && context.jira.issueKey) ||
+    (context && context.extension && context.extension.issue && context.extension.issue.key) ||
+    '';
+  const key = String(fromInput || fromPayloadCtx || fromArgCtx || '').trim().toUpperCase();
   if (!ISSUE_KEY.test(key)) throw new vera.VeraError('Tell me which Jira issue to check, for example GROW-142.');
   return key;
 }
@@ -39,8 +46,8 @@ const findingLine = (f) =>
   `${f.ruleId} [${f.severity}] ${f.status === 'FAIL' ? 'CONFLICT' : f.status}: ${f.message} Source: ${f.pageTitle} v${f.pageVersion} ${f.versionUrl}`;
 
 /** GET: audit a launch read-only (nothing is saved) and return findings with citations. */
-export const auditLaunch = safe(async (payload) => {
-  const issueKey = resolveIssueKey(payload);
+export const auditLaunch = safe(async (payload, context) => {
+  const issueKey = resolveIssueKey(payload, context);
   await getIssue(issueKey); // asUser: fails if the requester cannot browse the issue
   const result = await vera.runAudit(issueKey, { persist: false });
   const open = result.findings.filter((f) => f.status !== 'PASS');
@@ -109,7 +116,7 @@ export const explainRule = safe(async (payload) => {
 export const createFixSubtasks = safe(async (payload, context) => {
   const accountId = accountIdFrom(payload, context);
   if (!accountId) throw new vera.VeraError('Creating tasks needs a signed-in user.');
-  const issueKey = resolveIssueKey(payload);
+  const issueKey = resolveIssueKey(payload, context);
   await getIssue(issueKey); // asUser permission check before any write
   const outcome = await vera.createFixTasks(issueKey);
   return { status: 'ok', issueKey, mode: outcome.mode, created: outcome.created, message: outcome.message || `Created ${outcome.created.length} fix item(s) as ${outcome.mode}.` };

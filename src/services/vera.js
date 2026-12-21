@@ -535,3 +535,81 @@ export async function findRule(ruleId) {
   }
   return { rule: null, policies: policies.map((p) => p.title) };
 }
+
+/* ------------------------------------------------------------------ */
+/* Confluence Policy Impact byline                                     */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Blast-radius view for a Confluence page: shows whether the page is a tracked
+ * vera-policy table, its compiled rule count and lint health, and every Jira launch
+ * the viewer can browse that depends on or is pinned to this page.
+ */
+export async function getPolicyImpact(pageId) {
+  const id = String(pageId || '').trim();
+  if (!id) throw new VeraError('This view only works on a Confluence page.');
+
+  const index = await store.getPolicyIndex();
+  let tracked = index.includes(id);
+  if (!tracked) {
+    try {
+      tracked = await confluence.pageHasLabel(id, POLICY_LABEL);
+      if (tracked) await store.addToPolicyIndex([id]);
+    } catch (error) {
+      console.warn(`Could not check labels on Confluence page ${id}`, error.message);
+    }
+  }
+  if (!tracked) {
+    return { tracked: false, pageId: id, label: POLICY_LABEL, launches: [] };
+  }
+
+  let record;
+  try {
+    record = { ...(await syncPolicyPage(id)), source: 'live' };
+  } catch (error) {
+    const cached = await store.getCompiled(id);
+    if (!cached) throw new VeraError(`Could not read this policy page: ${error.message}`);
+    record = { ...cached, source: 'cache' };
+  }
+
+  const keys = await store.getLaunchIndex();
+  const visible = await jira.bulkFetchIssues(keys);
+  const launches = [];
+  const summary = { total: 0, cleared: 0, drifted: 0, blocked: 0, needsData: 0 };
+
+  for (const issue of visible) {
+    const clearance = await store.getClearance(issue.key);
+    if (!clearance) continue;
+    const pinnedForPage = Object.values(clearance.pinnedRules || {}).filter((pin) => String(pin.pageId) === id);
+    const listedPolicy = (clearance.policies || []).find((p) => String(p.pageId) === id);
+    if (pinnedForPage.length === 0 && !listedPolicy) continue;
+
+    const pinnedVersion = pinnedForPage.length ? pinnedForPage[0].pageVersion : listedPolicy ? listedPolicy.version : null;
+    const pageDrifts = (clearance.driftDiffs || []).filter((d) => !d.pageId || String(d.pageId) === id);
+    launches.push({
+      issueKey: issue.key,
+      summary: issue.summary,
+      verdict: clearance.verdict,
+      score: clearance.score,
+      conflicts: clearance.counts ? clearance.counts.conflicts : 0,
+      pinnedVersion,
+      pinnedRuleCount: pinnedForPage.length,
+      driftDiffs: pageDrifts,
+      auditedAt: clearance.auditedAt
+    });
+    summary.total += 1;
+    if (clearance.verdict === VERDICT.CLEARED) summary.cleared += 1;
+    else if (clearance.verdict === VERDICT.DRIFTED) summary.drifted += 1;
+    else if (clearance.verdict === VERDICT.BLOCKED) summary.blocked += 1;
+    else if (clearance.verdict === VERDICT.NEEDS_DATA) summary.needsData += 1;
+  }
+
+  return {
+    tracked: true,
+    pageId: id,
+    policy: policySummary(record),
+    summary,
+    launches: launches.sort((a, b) => String(b.auditedAt).localeCompare(String(a.auditedAt))),
+    siteUrl: (await confluence.getWikiBase()).replace(/\/wiki$/, '')
+  };
+}

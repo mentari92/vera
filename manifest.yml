@@ -32,6 +32,16 @@ modules:
         function: resolver
       render: native
       title: Vera. Console
+  # Confluence Policy Impact byline: shows Jira launches pinned to a policy page before/after edits.
+  confluence:contentBylineItem:
+    - key: vera-policy-byline
+      resource: byline
+      resolver:
+        function: resolver
+      render: native
+      title: Vera. Policy Impact
+      tooltip: View Jira launches pinned to this Confluence policy
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
   # Indexes the verdict so JQL works, e.g. veraState = "DRIFTED".
   jira:entityProperty:
     - key: vera-launch-gate-property
@@ -159,6 +169,8 @@ resources:
     path: src/frontend/context.jsx
   - key: console
     path: src/frontend/console.jsx
+  - key: byline
+    path: src/frontend/byline.jsx
 permissions:
   scopes:
     - read:jira-work

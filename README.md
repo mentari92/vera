@@ -39,7 +39,7 @@ Live captures from vera-launch.atlassian.net (1440x900).
 - **Policy table compiler.** Reads Confluence pages labeled `vera-policy` (ADF body) and compiles every table with the header `Rule ID | Field | Check | Limit | Severity | Owner | Rationale`. Nothing is hardcoded: edit a cell and the next audit uses it.
 - **Deterministic rule engine.** 8 checks: `max`, `min`, `required`, `forbid_terms`, `require_terms`, `max_length`, `equals`, `url_required`. A blank launch fact is `NOT_ASSESSED`, never a pass. Verdicts: `CLEARED`, `BLOCKED`, `DRIFTED`, `NEEDS_DATA`, plus a severity weighted Launch Confidence score (0 to 100).
 - **Version pinned clearance and Policy Drift.** A cleared launch stores `{ pageId, pageVersion, rowSha256 }` per rule. Confluence page events (`avi:confluence:updated:page`, `avi:confluence:snapshotted:page`) enqueue `{ pageId, version }` on an async queue; the consumer (900s timeout) diffs version N against N-1 and marks affected launches `DRIFTED` with the exact change, for example `FIN-02: limit changed from 40 to 30 in Policy v2`.
-- **Jira surfaces.** Issue panel (verdict, score, drift banner, findings with clause links, facts editor), issue context badge with a dynamic lozenge, the Vera. Console global page, and a JQL indexed entity property (`veraState = "DRIFTED"`, `veraScore`, `veraConflicts`).
+- **Jira and Confluence surfaces.** Jira issue panel (verdict, score, drift banner, findings with clause links, facts editor), issue context badge with a dynamic lozenge, the Vera. Console global page, a JQL indexed entity property (`veraState = "DRIFTED"`, `veraScore`, `veraConflicts`), and the **Vera. Policy Impact** Confluence byline item (`confluence:contentBylineItem`) directly under every policy page title showing which Jira launches depend on the policy before and after edits.
 - **One click actions.** Load Sample Workspace (3 editable policy pages plus demo facts), Create Fix Sub-tasks (createmeta, then linked Task, then a checklist comment), Post Audit Receipt (ADF comment with page versions and SHA-256 row hashes).
 - **Rovo agent `Vera.`** with 4 actions: `audit-launch`, `list-drifted`, `explain-rule`, `create-fix-subtasks`. The engine decides, Rovo narrates and cites. The Jira UI delivers the full workflow without Rovo.
 
@@ -72,7 +72,7 @@ Runs on Atlassian: no external egress (`permissions.external` is omitted), no re
 | `src/resolvers/index.js` | UI Kit resolvers |
 | `src/events.js` | Confluence trigger and drift queue consumer |
 | `src/actions.js` | Rovo actions |
-| `src/frontend/` | UI Kit surfaces: `panel.jsx`, `context.jsx`, `console.jsx` |
+| `src/frontend/` | UI Kit surfaces: `panel.jsx`, `context.jsx`, `console.jsx`, `byline.jsx` |
 
 ## Policy table format
 
@@ -89,7 +89,7 @@ Requirements: Node 22 or later and `@forge/cli@14.2.0` (pinned; see `docs/ARCHIT
 
 ```sh
 npm install
-npm test                      # node --test, 47 tests
+npm test                      # node --test, 48 tests
 forge lint
 forge deploy --non-interactive -e development
 forge install --non-interactive --site <site>.atlassian.net --product jira -e development

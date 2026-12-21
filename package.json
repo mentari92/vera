@@ -6,7 +6,7 @@
   "private": true,
   "scripts": {
     "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test test/*.test.js",
-    "lint": "eslint src/**/*"
+    "lint": "eslint --ext .js,.jsx src"
   },
   "devDependencies": {
     "eslint": "^8.56.0",

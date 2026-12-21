@@ -19,6 +19,13 @@ function issueKeyFrom(req) {
   return issue.key;
 }
 
+/** Reads the Confluence page ID from the module context (confluence:contentBylineItem). */
+function pageIdFrom(req) {
+  const content = req.context && req.context.extension && req.context.extension.content;
+  if (!content || !content.id) throw new vera.VeraError('This action only works from a Confluence page.');
+  return String(content.id);
+}
+
 /** Wraps a handler so expected errors become `{ error: message }` and unexpected ones are logged. */
 const safe = (handler) => async (req) => {
   try {
@@ -73,6 +80,18 @@ resolver.define(
   safe((req) => {
     const { spaceId, reset } = req.payload || {};
     return vera.loadSampleWorkspace({ spaceId, resetContent: Boolean(reset) });
+  })
+);
+
+resolver.define('getPolicyImpact', safe((req) => vera.getPolicyImpact(pageIdFrom(req))));
+
+resolver.define(
+  'refreshPolicyImpact',
+  safe(async (req) => {
+    const pageId = pageIdFrom(req);
+    const recheck = await vera.processPolicyChange(pageId);
+    const impact = await vera.getPolicyImpact(pageId);
+    return { ...impact, recheck };
   })
 );
 

@@ -204,4 +204,45 @@ test('Rovo actions: audit, list, explain and create return engine output with ci
 
   assert.equal((await actions.auditLaunch({ issueKey: 'not a key' })).status, 'error');
   assert.equal((await actions.auditLaunch({ issueKey: 'NOPE-1' })).status, 'error');
+
+  // Issue key passed via Forge 2nd-arg context (jira.issueKey and extension.issue.key)
+  const auditFromCtx = await actions.auditLaunch({}, { jira: { issueKey: 'grow-1' } });
+  assert.equal(auditFromCtx.status, 'ok');
+  assert.equal(auditFromCtx.issueKey, 'GROW-1');
+  const auditFromExt = await actions.auditLaunch({}, { extension: { issue: { key: 'GROW-1' } } });
+  assert.equal(auditFromExt.status, 'ok');
+  assert.equal(auditFromExt.issueKey, 'GROW-1');
+  const createFromCtx = await actions.createFixSubtasks({}, { jira: { issueKey: 'GROW-1' }, principal: { accountId: 'acc-1' } });
+  assert.equal(createFromCtx.status, 'ok');
+  assert.equal(createFromCtx.issueKey, 'GROW-1');
+});
+
+test('Confluence Policy Impact byline shows blast radius before and after a policy edit', async () => {
+  world.pages.set('999', { id: '999', title: 'Notes', spaceId: '1', labels: new Set(), versions: ['{"type":"doc","content":[]}'] });
+  const untracked = await vera.getPolicyImpact('999');
+  assert.equal(untracked.tracked, false);
+  assert.deepEqual(untracked.launches, []);
+
+  await vera.loadSampleWorkspace({ issueKey: 'GROW-1' });
+  world.kv.set('launch:index', ['GROW-1', 'SECRET-9']);
+  world.kv.set('launch:clearance:SECRET-9', { issueKey: 'SECRET-9', verdict: 'CLEARED', policies: [{ pageId: adsPageId(), version: 1 }] });
+
+  const before = await vera.getPolicyImpact(adsPageId());
+  assert.equal(before.tracked, true);
+  assert.equal(before.policy.version, 1);
+  assert.equal(before.summary.total, 1, 'respects Jira browse permissions');
+  assert.equal(before.summary.cleared, 1);
+  assert.equal(before.summary.drifted, 0);
+  assert.equal(before.launches[0].issueKey, 'GROW-1');
+  assert.equal(before.launches[0].pinnedVersion, 1);
+
+  world.editPage(adsPageId(), (adf) => setLimit(adf, 'FIN-02', '30'));
+  await vera.processPolicyChange(adsPageId());
+
+  const after = await vera.getPolicyImpact(adsPageId());
+  assert.equal(after.policy.version, 2);
+  assert.equal(after.summary.cleared, 0);
+  assert.equal(after.summary.drifted, 1);
+  assert.equal(after.launches[0].verdict, 'DRIFTED');
+  assert.equal(after.launches[0].driftDiffs[0].summary, 'FIN-02: limit changed from 40 to 30 in Policy v2');
 });
