@@ -6,7 +6,7 @@ import '../../shared/vera.css';
 const FILTERS = ['ALL', 'DRIFTED', 'BLOCKED', 'CLEARED', 'NEEDS_DATA'];
 const FILTER_LABEL = { ALL: 'All', DRIFTED: 'Drifted', BLOCKED: 'Blocked', CLEARED: 'Cleared', NEEDS_DATA: 'Needs data' };
 const VERDICT_CLS = { CLEARED: 'cleared', DRIFTED: 'drifted', BLOCKED: 'blocked', NEEDS_DATA: 'neutral' };
-const VERDICT_BAR = { CLEARED: '#10b981', DRIFTED: '#f59e0b', BLOCKED: '#ef4444', NEEDS_DATA: '#64748b' };
+const VERDICT_BAR = { CLEARED: '#65a30d', DRIFTED: '#d97706', BLOCKED: '#e11d48', NEEDS_DATA: '#786254' };
 
 const shortTitle = (title) => String(title || '').replace(/^Vera\. Policy: /, '');
 const compactPackChip = (entry) => {
@@ -42,7 +42,7 @@ const MiniRing = ({ score, color }) => {
   return (
     <div className="vera-ring-wrap mini" aria-hidden="true">
       <svg viewBox="0 0 46 46">
-        <circle cx="23" cy="23" r={r} fill="none" stroke="#27272a" strokeWidth="4.5" />
+        <circle cx="23" cy="23" r={r} fill="none" stroke="#3b271d" strokeWidth="4.5" />
         <circle
           cx="23"
           cy="23"
@@ -147,7 +147,7 @@ const ConsoleApp = () => {
 
   const highestVersion = policies.reduce((m, p) => Math.max(m, Number(p.version) || 1), 1);
   const passPct = avgScore !== null ? avgScore : 100;
-  const ringColor = blocked.length > 0 ? '#ef4444' : (drifted.length > 0 ? '#f59e0b' : '#10b981');
+  const ringColor = blocked.length > 0 ? '#e11d48' : (drifted.length > 0 ? '#fbbf24' : '#a3e635');
   const validPct = policies.length > 0 ? Math.round((validPolicies / policies.length) * 100) : 100;
 
   return (
@@ -161,7 +161,7 @@ const ConsoleApp = () => {
               <span className="vera-wordmark-sub">Command</span>
             </span>
             <span className="vera-obs-pill cleared">
-              <span className="vera-pill-dot" style={{ background: '#10b981' }} />
+              <span className="vera-pill-dot" style={{ background: '#a3e635' }} />
               RUNS ON ATLASSIAN
             </span>
           </div>
@@ -174,7 +174,7 @@ const ConsoleApp = () => {
               <span className={`vera-dot ${confluence.connected ? '' : 'off'}`} />
               {`Confluence ${confluence.connected ? 'Connected' : 'Offline'}`}
             </span>
-            <span className="vera-obs-pill cobalt">0 External Egress</span>
+            <span className="vera-obs-pill fire">0 External Egress</span>
           </div>
         </div>
 
@@ -218,7 +218,7 @@ const ConsoleApp = () => {
             </div>
           </div>
 
-          <div className="vera-kpi-card">
+          <div className="vera-kpi-card ruby">
             <div className="vera-kpi-label">Compiled Policies</div>
             <div className="vera-kpi-val">{`${totalRules} Rules`}</div>
             <div className="vera-kpi-sub">
@@ -230,19 +230,19 @@ const ConsoleApp = () => {
         {/* Live Bidirectional Architecture Rail */}
         <div className="vera-pipe-rail">
           <div className="vera-pipe-node">
-            <span className="vera-pill-dot" style={{ background: '#38bdf8' }} />
+            <span className="vera-pill-dot" style={{ background: '#fb923c' }} />
             <span className="vera-pipe-tag">CONFLUENCE</span>
             <span className="vera-pipe-val">{`${policies.length} Policy ${policies.length === 1 ? 'Page' : 'Pages'} · v${highestVersion}`}</span>
           </div>
           <span className="vera-pipe-arrow">--&gt;</span>
           <div className="vera-pipe-node">
-            <span className="vera-pill-dot" style={{ background: '#a78bfa' }} />
+            <span className="vera-pill-dot" style={{ background: '#fbbf24' }} />
             <span className="vera-pipe-tag">FORGE QUEUE</span>
             <span className="vera-pipe-val">Async SHA-256 Diff</span>
           </div>
           <span className="vera-pipe-arrow">--&gt;</span>
           <div className="vera-pipe-node">
-            <span className="vera-pill-dot" style={{ background: ringColor }} />
+            <span className="vera-pill-dot" style={{ background: '#fda4af' }} />
             <span className="vera-pipe-tag">JIRA GATE</span>
             <span className="vera-pipe-val">
               {drifted[0] ? `${drifted[0].issueKey} DRIFTED · JQL Indexed` : `${launches.length} Indexed in JQL`}
@@ -250,7 +250,7 @@ const ConsoleApp = () => {
           </div>
           <span className="vera-pipe-arrow">--&gt;</span>
           <div className="vera-pipe-node">
-            <span className="vera-pill-dot" style={{ background: '#34d399' }} />
+            <span className="vera-pill-dot" style={{ background: '#a3e635' }} />
             <span className="vera-pipe-tag">ROVO AGENT</span>
             <span className="vera-pipe-val">Vera. · 4 Deterministic Actions</span>
           </div>
@@ -356,8 +356,9 @@ const ConsoleApp = () => {
                         <div className="vera-pack-chips">
                           {chips.map((c) => {
                             const isDriftedChip = l.verdict === 'DRIFTED' && c.ver && driftSummaries.includes(c.ver);
+                            const chipCls = isDriftedChip ? 'drifted' : (c.name === 'Web' ? 'wood' : (c.name === 'Mobile' ? 'earth' : ''));
                             return (
-                              <span key={c.name} className={`vera-chip ${isDriftedChip ? 'drifted' : ''}`} title={c.raw}>
+                              <span key={c.name} className={`vera-chip ${chipCls}`} title={c.raw}>
                                 {c.full}
                               </span>
                             );
@@ -473,7 +474,7 @@ const ConsoleApp = () => {
                 <option key={s.id} value={s.id}>{`${s.name} (${s.type})`}</option>
               ))}
             </select>
-            <button type="button" className="vera-btn obsidian" disabled={Boolean(busy)} onClick={() => seed(false)}>
+            <button type="button" className="vera-btn primary" disabled={Boolean(busy)} onClick={() => seed(false)}>
               {busy === 'seed' ? 'Creating...' : 'Create sample packs'}
             </button>
             <button type="button" className="vera-btn" disabled={Boolean(busy)} onClick={() => seed(true)}>

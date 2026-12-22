@@ -5,11 +5,11 @@ import { FACT_GROUPS } from '../../../src/engine/fact-catalog.js';
 import '../../shared/vera.css';
 
 const VERDICT_META = {
-  CLEARED: { label: 'Cleared', obsLabel: 'LAUNCH CLEARED', cls: 'cleared', arc: '#10b981', dot: '#10b981' },
-  DRIFTED: { label: 'Drifted', obsLabel: 'POLICY DRIFTED', cls: 'drifted', arc: '#f59e0b', dot: '#f59e0b' },
-  BLOCKED: { label: 'Blocked', obsLabel: 'LAUNCH BLOCKED', cls: 'blocked', arc: '#ef4444', dot: '#ef4444' },
-  NEEDS_DATA: { label: 'Needs data', obsLabel: 'NEEDS DATA', cls: 'neutral', arc: '#71717a', dot: '#a1a1aa' },
-  NOT_AUDITED: { label: 'Not audited', obsLabel: 'NOT AUDITED', cls: 'neutral', arc: '#52525b', dot: '#71717a' }
+  CLEARED: { label: 'Cleared', obsLabel: 'LAUNCH CLEARED', cls: 'cleared', arc: '#a3e635', dot: '#a3e635' },
+  DRIFTED: { label: 'Drifted', obsLabel: 'POLICY DRIFTED', cls: 'drifted', arc: '#f59e0b', dot: '#fbbf24' },
+  BLOCKED: { label: 'Blocked', obsLabel: 'LAUNCH BLOCKED', cls: 'blocked', arc: '#e11d48', dot: '#fda4af' },
+  NEEDS_DATA: { label: 'Needs data', obsLabel: 'NEEDS DATA', cls: 'neutral', arc: '#a68f7b', dot: '#d6c3b1' },
+  NOT_AUDITED: { label: 'Not audited', obsLabel: 'NOT AUDITED', cls: 'neutral', arc: '#6b4935', dot: '#a68f7b' }
 };
 
 const SEV_CLASS = { Blocker: 'blocked', High: 'drifted', Medium: 'info', Low: 'neutral' };
@@ -42,7 +42,7 @@ const ConfidenceRing = ({ score, verdict }) => {
   return (
     <div className="vera-ring-wrap" aria-label={`Launch Confidence ${typeof score === 'number' ? `${score} out of 100` : 'not audited'}`}>
       <svg viewBox="0 0 72 72">
-        <circle cx="36" cy="36" r={r} fill="none" stroke="#27272a" strokeWidth="6" />
+        <circle cx="36" cy="36" r={r} fill="none" stroke="#3b271d" strokeWidth="6" />
         <circle
           cx="36"
           cy="36"
@@ -389,7 +389,7 @@ const PanelApp = () => {
                   {vMeta.obsLabel}
                 </span>
                 <span className="vera-obs-pill cleared">
-                  <span className="vera-pill-dot" style={{ background: '#10b981' }} />
+                  <span className="vera-pill-dot" style={{ background: '#a3e635' }} />
                   RUNS ON ATLASSIAN
                 </span>
                 {verdict === 'DRIFTED' && primaryDrift && primaryDrift.newVersion ? (
@@ -430,13 +430,16 @@ const PanelApp = () => {
             <div className="vera-pack-grid">
               {domainPacks.map((pk) => {
                 const hasFail = pk.failCount > 0;
-                const dotColor = pk.isDrifted ? '#f59e0b' : (hasFail ? '#ef4444' : '#10b981');
-                const statCls = pk.isDrifted ? 'warn' : (hasFail ? 'bad' : 'ok');
+                const isWeb = /web|seo/i.test(pk.label);
+                const isMob = /mobile|aso/i.test(pk.label);
+                const themeCls = pk.isDrifted || hasFail ? 'pack-ruby' : (isWeb ? 'pack-wood' : (isMob ? 'pack-earth' : 'pack-wood'));
+                const dotColor = pk.isDrifted || hasFail ? '#fda4af' : (isMob ? '#fbbf24' : '#a3e635');
+                const statCls = pk.isDrifted || hasFail ? 'warn' : (isMob ? 'earth' : 'ok');
                 const statText = pk.totalCount > 0
                   ? (hasFail ? `${pk.passCount}/${pk.totalCount} · ${plural(pk.failCount, 'breach')}` : `${pk.passCount}/${pk.totalCount} passing`)
                   : 'synced';
                 return (
-                  <div key={pk.pageId} className={`vera-pack-pill ${pk.isDrifted ? 'drifted' : ''}`}>
+                  <div key={pk.pageId} className={`vera-pack-pill ${themeCls}`}>
                     <div className="vera-pack-left">
                       <span className="vera-pill-dot" style={{ background: dotColor }} />
                       <span className="vera-pack-name">{pk.label}</span>

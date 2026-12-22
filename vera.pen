@@ -9,9 +9,9 @@
       "name": "Vera. Launch Gate v3.0 — Obsidian Command",
       "clip": true,
       "width": 900,
-      "fill": "#FFFFFF",
+      "fill": "#F7F2E8",
       "cornerRadius": 14,
-      "stroke": "#E2E8F0",
+      "stroke": "#DDD2C0",
       "strokeWidth": 1,
       "effect": {
         "type": "shadow",
@@ -42,21 +42,21 @@
             },
             "colors": [
               {
-                "color": "#09090B",
+                "color": "#1F1611",
                 "position": 0
               },
               {
-                "color": "#111318",
-                "position": 0.6
+                "color": "#2D1D14",
+                "position": 0.58
               },
               {
-                "color": "#171A22",
+                "color": "#3D2418",
                 "position": 1
               }
             ]
           },
           "cornerRadius": 12,
-          "stroke": "#27272A",
+          "stroke": "#4E3426",
           "strokeWidth": 1,
           "layout": "vertical",
           "gap": 14,
@@ -97,7 +97,7 @@
                           "y": 0,
                           "name": "Ring Track",
                           "innerRadius": 0.78,
-                          "fill": "#27272A",
+                          "fill": "#3B271D",
                           "width": 76,
                           "height": 76
                         },
@@ -301,9 +301,9 @@
                   "type": "frame",
                   "id": "yxf26",
                   "name": "Re-audit Button",
-                  "fill": "#2563EB",
+                  "fill": "#C2410C",
                   "cornerRadius": 8,
-                  "stroke": "#60A5FA66",
+                  "stroke": "#FB923C88",
                   "strokeWidth": 1,
                   "gap": 7,
                   "padding": [
@@ -330,7 +330,7 @@
               "type": "rectangle",
               "id": "H27idb",
               "name": "Header Divider",
-              "fill": "#27272A",
+              "fill": "#4A3224",
               "width": "fill_container",
               "height": 1
             },
@@ -346,9 +346,9 @@
                   "id": "PTwIX",
                   "name": "Pack Web, SEO & GEO",
                   "width": "fill_container",
-                  "fill": "#18181BB3",
+                  "fill": "#1A2E0599",
                   "cornerRadius": 8,
-                  "stroke": "#27272A",
+                  "stroke": "#65A30D88",
                   "strokeWidth": 1,
                   "padding": [
                     8,
@@ -420,9 +420,9 @@
                   "id": "muSL5",
                   "name": "Pack Mobile & ASO",
                   "width": "fill_container",
-                  "fill": "#18181BB3",
+                  "fill": "#451A0388",
                   "cornerRadius": 8,
-                  "stroke": "#27272A",
+                  "stroke": "#D9770688",
                   "strokeWidth": 1,
                   "padding": [
                     8,
@@ -494,9 +494,9 @@
                   "id": "i9wrP",
                   "name": "Pack Ads, Legal & Finance",
                   "width": "fill_container",
-                  "fill": "#451A0366",
+                  "fill": "#4C051999",
                   "cornerRadius": 8,
-                  "stroke": "#F59E0B66",
+                  "stroke": "#FB718588",
                   "strokeWidth": 1,
                   "padding": [
                     8,
@@ -574,7 +574,7 @@
           "width": "fill_container",
           "fill": "#FFFBEB",
           "cornerRadius": 10,
-          "stroke": "#F59E0B",
+          "stroke": "#D97706",
           "strokeWidth": {
             "top": 1,
             "right": 1,
@@ -653,7 +653,7 @@
                   "type": "text",
                   "id": "Rq1aG",
                   "name": "Policy Link",
-                  "fill": "#0C66E4",
+                  "fill": "#C2410C",
                   "content": "Open Confluence Policy v8 ↗",
                   "fontFamily": "Inter",
                   "fontSize": 12,
@@ -1022,9 +1022,9 @@
           "name": "Findings Ledger Table",
           "clip": true,
           "width": "fill_container",
-          "fill": "#FFFFFF",
+          "fill": "#FFFDF8",
           "cornerRadius": 10,
-          "stroke": "#E2E8F0",
+          "stroke": "#DDD2C0",
           "strokeWidth": 1,
           "layout": "vertical",
           "children": [
@@ -1033,8 +1033,8 @@
               "id": "SIau6",
               "name": "Table Header",
               "width": "fill_container",
-              "fill": "#F8FAFC",
-              "stroke": "#E2E8F0",
+              "fill": "#F3ECE0",
+              "stroke": "#DDD2C0",
               "strokeWidth": {
                 "bottom": 1
               },
@@ -1122,7 +1122,7 @@
               "id": "OJ4cZ",
               "name": "Finding Row FIN-02",
               "width": "fill_container",
-              "fill": "#FFFFFF",
+              "fill": "#FFFDF8",
               "padding": [
                 14,
                 16
@@ -1260,7 +1260,7 @@
                       "type": "text",
                       "id": "AHXfC",
                       "name": "Source Link",
-                      "fill": "#0C66E4",
+                      "fill": "#9A3412",
                       "content": "Ads, Marketing, Legal & Finance Gate",
                       "fontFamily": "Inter",
                       "fontSize": 12.5,
@@ -1389,9 +1389,9 @@
                   "type": "frame",
                   "id": "N1OoW2",
                   "name": "Btn Ask Vera in Rovo",
-                  "fill": "#0F172A",
+                  "fill": "#1F1611",
                   "cornerRadius": 8,
-                  "stroke": "#3B82F6",
+                  "stroke": "#EA580C",
                   "strokeWidth": 1,
                   "gap": 7,
                   "padding": [
@@ -1404,7 +1404,7 @@
                       "type": "ellipse",
                       "id": "keODs",
                       "name": "Rovo Dot",
-                      "fill": "#38BDF8",
+                      "fill": "#FB923C",
                       "width": 7,
                       "height": 7
                     },
@@ -1443,7 +1443,7 @@
                   "type": "text",
                   "id": "jjjHc",
                   "name": "Edit Facts",
-                  "fill": "#0C66E4",
+                  "fill": "#C2410C",
                   "content": "Edit launch facts",
                   "fontFamily": "Inter",
                   "fontSize": 12,
@@ -1463,9 +1463,9 @@
       "name": "Vera. Console v3.0 — Obsidian Command",
       "clip": true,
       "width": 1220,
-      "fill": "#FFFFFF",
+      "fill": "#F7F2E8",
       "cornerRadius": 14,
-      "stroke": "#E2E8F0",
+      "stroke": "#DDD2C0",
       "strokeWidth": 1,
       "effect": {
         "type": "shadow",
@@ -1496,21 +1496,21 @@
             },
             "colors": [
               {
-                "color": "#09090B",
+                "color": "#1F1611",
                 "position": 0
               },
               {
-                "color": "#111318",
-                "position": 0.6
+                "color": "#2D1D14",
+                "position": 0.58
               },
               {
-                "color": "#171A22",
+                "color": "#3D2418",
                 "position": 1
               }
             ]
           },
           "cornerRadius": 12,
-          "stroke": "#27272A",
+          "stroke": "#4E3426",
           "strokeWidth": 1,
           "layout": "vertical",
           "gap": 18,
@@ -1554,7 +1554,7 @@
                           "type": "text",
                           "id": "aE7z0",
                           "name": "Vera Dot",
-                          "fill": "#3B82F6",
+                          "fill": "#EA580C",
                           "content": ".",
                           "fontFamily": "Inter",
                           "fontSize": 24,
@@ -1729,9 +1729,9 @@
                   "name": "KPI Portfolio Confidence",
                   "width": "fill_container",
                   "height": 106,
-                  "fill": "#18181BB3",
+                  "fill": "#2B1D15CC",
                   "cornerRadius": 10,
-                  "stroke": "#27272A",
+                  "stroke": "#573B2B",
                   "strokeWidth": 1,
                   "padding": [
                     14,
@@ -1811,7 +1811,7 @@
                           "y": 0,
                           "name": "MR Track",
                           "innerRadius": 0.76,
-                          "fill": "#27272A",
+                          "fill": "#3B271D",
                           "width": 48,
                           "height": 48
                         },
@@ -1838,9 +1838,9 @@
                   "name": "KPI Drift Alert",
                   "width": "fill_container",
                   "height": 106,
-                  "fill": "#451A0366",
+                  "fill": "#451A0399",
                   "cornerRadius": 10,
-                  "stroke": "#F59E0B88",
+                  "stroke": "#EA580C99",
                   "strokeWidth": 1,
                   "layout": "vertical",
                   "gap": 5,
@@ -1887,9 +1887,9 @@
                   "name": "KPI Rule Coverage",
                   "width": "fill_container",
                   "height": 106,
-                  "fill": "#18181BB3",
+                  "fill": "#1A2E0599",
                   "cornerRadius": 10,
-                  "stroke": "#27272A",
+                  "stroke": "#65A30D88",
                   "strokeWidth": 1,
                   "layout": "vertical",
                   "gap": 6,
@@ -1974,9 +1974,9 @@
                   "name": "KPI Compiled Policies",
                   "width": "fill_container",
                   "height": 106,
-                  "fill": "#18181BB3",
+                  "fill": "#3B182299",
                   "cornerRadius": 10,
-                  "stroke": "#27272A",
+                  "stroke": "#E11D4888",
                   "strokeWidth": 1,
                   "layout": "vertical",
                   "gap": 5,
@@ -2024,9 +2024,9 @@
               "id": "wThct",
               "name": "Live Architecture Flow Rail",
               "width": "fill_container",
-              "fill": "#050507",
+              "fill": "#160F0B",
               "cornerRadius": 8,
-              "stroke": "#27272A",
+              "stroke": "#4A3224",
               "strokeWidth": 1,
               "padding": [
                 10,
@@ -2236,9 +2236,9 @@
               "type": "frame",
               "id": "uTQFE",
               "name": "Filter Pills",
-              "fill": "#F1F5F9",
+              "fill": "#EFE7D8",
               "cornerRadius": 8,
-              "stroke": "#E2E8F0",
+              "stroke": "#DDD2C0",
               "strokeWidth": 1,
               "gap": 4,
               "padding": 4,
@@ -2248,7 +2248,7 @@
                   "type": "frame",
                   "id": "k85weM",
                   "name": "Filter All (1)",
-                  "fill": "#0F172A",
+                  "fill": "#C2410C",
                   "cornerRadius": 6,
                   "padding": [
                     5,
@@ -2374,9 +2374,9 @@
           "name": "Launches Table",
           "clip": true,
           "width": "fill_container",
-          "fill": "#FFFFFF",
+          "fill": "#FFFDF8",
           "cornerRadius": 10,
-          "stroke": "#E2E8F0",
+          "stroke": "#DDD2C0",
           "strokeWidth": 1,
           "layout": "vertical",
           "children": [
@@ -2385,8 +2385,8 @@
               "id": "oAn7U",
               "name": "L Table Head",
               "width": "fill_container",
-              "fill": "#F8FAFC",
-              "stroke": "#E2E8F0",
+              "fill": "#F3ECE0",
+              "stroke": "#DDD2C0",
               "strokeWidth": {
                 "bottom": 1
               },
@@ -2511,7 +2511,7 @@
               "id": "ckcPI",
               "name": "Row GROW-1",
               "width": "fill_container",
-              "fill": "#FFFFFF",
+              "fill": "#FFFDF8",
               "gap": 14,
               "padding": [
                 14,
@@ -2529,7 +2529,7 @@
                       "type": "text",
                       "id": "naipK",
                       "name": "GROW-1",
-                      "fill": "#0C66E4",
+                      "fill": "#C2410C",
                       "content": "GROW-1",
                       "fontFamily": "JetBrains Mono",
                       "fontSize": 13,
@@ -2813,9 +2813,9 @@
           "name": "Policies Table",
           "clip": true,
           "width": "fill_container",
-          "fill": "#FFFFFF",
+          "fill": "#FFFDF8",
           "cornerRadius": 10,
-          "stroke": "#E2E8F0",
+          "stroke": "#DDD2C0",
           "strokeWidth": 1,
           "layout": "vertical",
           "children": [
@@ -2824,8 +2824,8 @@
               "id": "sJWmj",
               "name": "P Table Head",
               "width": "fill_container",
-              "fill": "#F8FAFC",
-              "stroke": "#E2E8F0",
+              "fill": "#F3ECE0",
+              "stroke": "#DDD2C0",
               "strokeWidth": {
                 "bottom": 1
               },
@@ -2949,7 +2949,7 @@
               "id": "fOkDX",
               "name": "Policy Row 0",
               "width": "fill_container",
-              "fill": "#FFFFFF",
+              "fill": "#FFFDF8",
               "stroke": "#F1F5F9",
               "strokeWidth": {
                 "bottom": 1
@@ -2970,7 +2970,7 @@
                       "type": "text",
                       "id": "Crj1h",
                       "name": "PName 0",
-                      "fill": "#0C66E4",
+                      "fill": "#9A3412",
                       "content": "Vera. Policy: Ads, Marketing, Legal & Finance Gate",
                       "fontFamily": "Inter",
                       "fontSize": 13,
@@ -3132,7 +3132,7 @@
               "id": "m81sB",
               "name": "Policy Row 1",
               "width": "fill_container",
-              "fill": "#FFFFFF",
+              "fill": "#FFFDF8",
               "stroke": "#F1F5F9",
               "strokeWidth": {
                 "bottom": 1
@@ -3153,7 +3153,7 @@
                       "type": "text",
                       "id": "lbX3h",
                       "name": "PName 1",
-                      "fill": "#0C66E4",
+                      "fill": "#9A3412",
                       "content": "Vera. Policy: Mobile App & ASO Release",
                       "fontFamily": "Inter",
                       "fontSize": 13,
@@ -3297,7 +3297,7 @@
               "id": "EIgWJ",
               "name": "Policy Row 2",
               "width": "fill_container",
-              "fill": "#FFFFFF",
+              "fill": "#FFFDF8",
               "padding": [
                 13,
                 16
@@ -3314,7 +3314,7 @@
                       "type": "text",
                       "id": "YKWhU",
                       "name": "PName 2",
-                      "fill": "#0C66E4",
+                      "fill": "#9A3412",
                       "content": "Vera. Policy: Web, SEO & GEO Launch",
                       "fontFamily": "Inter",
                       "fontSize": 13,
